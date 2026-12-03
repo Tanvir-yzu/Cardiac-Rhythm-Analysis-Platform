@@ -1,0 +1,72 @@
+# Virtual Environment
+myenv/
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Django
+db.sqlite3
+media/
+
+# ECG Dataset
+data/raw/
+data/processed/
+
+# Model files
+model_artifacts/**/*.pth
+model_artifacts/**/*.pt
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Local settings (env-file style overrides — keep secrets out of VCS)
+config/local_setting.py
+
+# Environment files
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python tooling / caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+.venv/
+env/
+
+# Logs
+*.log
+logs/
+
+# Collected static files
+staticfiles/
+
+# Model checkpoints & training artifacts
+*.ckpt
+*.h5
+*.keras
+*.onnx
+*.pkl
+*.joblib
+wandb/
+runs/
+lightning_logs/
+myenv/
+venv/
+.env

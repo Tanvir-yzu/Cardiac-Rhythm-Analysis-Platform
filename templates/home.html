@@ -1,0 +1,991 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECG AI — Intelligent ECG Detection &amp; Arrhythmia Analysis</title>
+  <style>
+    :root {
+      --bg: #060b13;
+      --bg-soft: #0a1220;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-strong: rgba(255, 255, 255, 0.07);
+      --ink: #e8eef7;
+      --muted: #8b9bb0;
+      --brand: #2dd4bf;
+      --brand-deep: #0d9488;
+      --green: #4ade80;
+      --red: #f87171;
+      --line: rgba(255, 255, 255, 0.08);
+      --radius: 20px;
+      --glow: 0 0 60px rgba(45, 212, 191, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: Consolas, "Courier New", monospace; font-size: .88em;
+      background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.15);
+      color: var(--brand); padding: 1px 7px; border-radius: 7px;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* 3D background canvas */
+    #bg3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+    /* 3D tilt cards */
+    .ecg-card, .feature, .step, .module { transform-style: preserve-3d; will-change: transform; }
+    .monitor-wrap { perspective: 1200px; }
+
+    /* Ambient background */
+    .ambient {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(700px 420px at 85% -5%, rgba(45, 212, 191, 0.13), transparent 60%),
+        radial-gradient(600px 400px at -10% 30%, rgba(56, 189, 248, 0.08), transparent 60%),
+        radial-gradient(800px 500px at 50% 110%, rgba(13, 148, 136, 0.10), transparent 60%);
+    }
+    .ambient::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 75%);
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 11, 19, 0.7);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 1.18rem; letter-spacing: -0.01em; }
+    .logo .pulse {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--brand-deep), var(--brand));
+      display: grid; place-items: center; color: #04211d;
+      box-shadow: 0 0 24px rgba(45, 212, 191, 0.4);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 0.94rem; color: var(--muted); }
+    .nav-links a { position: relative; transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -6px; height: 2px; width: 0;
+      background: var(--brand); border-radius: 2px; transition: width .25s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-deep), var(--brand));
+      color: #03211d;
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.3);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 32px rgba(45, 212, 191, 0.45); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+    .btn-ghost:hover { border-color: rgba(45, 212, 191, 0.5); color: var(--brand); }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px;
+      align-items: center; padding: 88px 0 72px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      color: var(--brand);
+      padding: 7px 16px; border-radius: 999px; font-size: .82rem; font-weight: 600;
+      letter-spacing: .02em;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); animation: blink 1.4s infinite; }
+    .hero h1 { font-size: 3.3rem; line-height: 1.08; letter-spacing: -0.03em; margin: 22px 0 18px; font-weight: 800; }
+    .hero h1 .grad {
+      background: linear-gradient(92deg, var(--brand), var(--green));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { color: var(--muted); font-size: 1.13rem; max-width: 48ch; margin-bottom: 30px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-trust { display: flex; gap: 26px; margin-top: 36px; flex-wrap: wrap; }
+    .hero-trust .item { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .88rem; }
+    .hero-trust svg { color: var(--brand); flex: none; }
+
+    /* ECG monitor card */
+    .monitor-wrap { position: relative; }
+    .monitor-wrap::before {
+      content: ""; position: absolute; inset: -30px; z-index: 0;
+      background: radial-gradient(circle at 60% 40%, rgba(45, 212, 191, 0.18), transparent 65%);
+      filter: blur(10px);
+    }
+    .ecg-card {
+      position: relative; z-index: 1;
+      background: linear-gradient(165deg, rgba(16, 26, 42, 0.95), rgba(8, 20, 26, 0.95));
+      border: 1px solid rgba(45, 212, 191, 0.18);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), var(--glow);
+      padding: 24px;
+      overflow: hidden;
+    }
+    .ecg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .ecg-head .title { font-weight: 600; font-size: .9rem; letter-spacing: .03em; color: #b6c4d6; }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; font-weight: 700;
+      color: var(--green); background: rgba(74, 222, 128, .1);
+      border: 1px solid rgba(74, 222, 128, .25);
+      padding: 4px 11px; border-radius: 999px; letter-spacing: .06em;
+    }
+    .badge-live .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: blink 1.2s infinite; }
+    .ecg-svg { width: 100%; height: auto; display: block; }
+    .ecg-meta {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px;
+      border-top: 1px solid var(--line); padding-top: 16px;
+    }
+    .ecg-meta .stat { text-align: center; }
+    .ecg-meta .num { font-size: 1.3rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+    .ecg-meta .num small { font-size: .8rem; color: var(--muted); font-weight: 500; }
+    .ecg-meta .label { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+
+    .float-chip {
+      position: absolute; z-index: 2;
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(10, 18, 32, 0.9);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      border-radius: 14px; padding: 10px 15px;
+      font-size: .82rem; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      animation: floaty 5s ease-in-out infinite;
+    }
+    .float-chip .ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+    .chip-a { top: -18px; right: -14px; }
+    .chip-a .ic { background: rgba(74, 222, 128, .15); color: var(--green); }
+    .chip-b { bottom: -16px; left: -18px; animation-delay: 2.2s; }
+    .chip-b .ic { background: rgba(45, 212, 191, .15); color: var(--brand); }
+    .float-chip small { display: block; color: var(--muted); font-weight: 500; font-size: .72rem; }
+
+    /* Stats strip */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+    }
+    .stats-strip .cell { padding: 26px 20px; text-align: center; border-left: 1px solid var(--line); }
+    .stats-strip .cell:first-child { border-left: none; }
+    .stats-strip .value { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(92deg, #fff, var(--brand));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .stats-strip .cap { color: var(--muted); font-size: .84rem; margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-head { text-align: center; max-width: 660px; margin: 0 auto 48px; }
+    .section-head .kicker {
+      display: inline-block; color: var(--brand); font-size: .8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .14em; margin-bottom: 12px;
+    }
+    .section-head h2 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 12px; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+
+    /* Features */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      position: relative; overflow: hidden;
+    }
+    .feature::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand), transparent);
+      opacity: 0; transition: opacity .25s;
+    }
+    .feature:hover { transform: translateY(-5px); border-color: rgba(45, 212, 191, 0.35); background: var(--surface-strong); }
+    .feature:hover::before { opacity: 1; }
+    .feature .icon {
+      width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center;
+      background: rgba(45, 212, 191, .1); border: 1px solid rgba(45, 212, 191, .2);
+      color: var(--brand); margin-bottom: 18px;
+    }
+    .feature h3 { font-size: 1.06rem; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .feature p { color: var(--muted); font-size: .92rem; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+    .step {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px 24px; position: relative;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .step:hover { transform: translateY(-5px); border-color: rgba(45, 212, 191, 0.35); }
+    .step .num {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand-deep), var(--brand));
+      color: #03211d; display: grid; place-items: center; font-weight: 800; margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(45, 212, 191, 0.25);
+    }
+    .step h3 { font-size: 1.02rem; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: .91rem; }
+    .step .tag { position: absolute; top: 26px; right: 22px; color: rgba(255,255,255,0.07); font-size: 2.4rem; font-weight: 800; line-height: 1; }
+
+    /* CTA */
+    .cta {
+      position: relative;
+      background: linear-gradient(150deg, rgba(13, 148, 136, 0.22), rgba(10, 18, 32, 0.6));
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      border-radius: 26px; color: var(--ink); text-align: center; padding: 64px 28px;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(500px 240px at 50% -20%, rgba(45, 212, 191, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+    .cta h2 { font-size: 2.2rem; margin-bottom: 12px; letter-spacing: -0.02em; position: relative; }
+    .cta p { color: var(--muted); max-width: 540px; margin: 0 auto 28px; position: relative; }
+    .cta .btn { position: relative; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: .88rem; }
+    footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
+    footer .foot-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
+    footer .foot-brand svg { color: var(--brand); }
+
+    /* Dataset */
+    .dataset-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: stretch; margin-bottom: 24px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 30px 28px;
+    }
+    .panel h3 { font-size: 1.15rem; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .panel > p { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
+    .fact-list { list-style: none; display: grid; gap: 12px; }
+    .fact-list li { display: flex; gap: 11px; color: var(--muted); font-size: .93rem; align-items: flex-start; }
+    .fact-list svg { color: var(--brand); flex: none; margin-top: 4px; }
+    .fact-list strong { color: var(--ink); font-weight: 600; }
+    .note {
+      display: flex; gap: 10px; align-items: flex-start;
+      margin-top: 20px; padding: 13px 16px; border-radius: 13px;
+      background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.2);
+      color: #9fc6e8; font-size: .85rem;
+    }
+    .note svg { flex: none; margin-top: 3px; color: #38bdf8; }
+    .mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; height: 100%; }
+    .mini-stats .cell {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 22px 12px; text-align: center;
+    }
+    .mini-stats .value { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(92deg, #fff, var(--brand));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .mini-stats .cap { color: var(--muted); font-size: .8rem; margin-top: 4px; }
+
+    .class-table-wrap { overflow-x: auto; }
+    .class-table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 560px; }
+    .class-table th {
+      text-align: left; color: var(--muted); font-size: .74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .09em; padding: 0 16px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .class-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .class-table tr:last-child td { border-bottom: none; }
+    .class-table td:first-child { width: 70px; }
+    .class-table .desc { color: var(--ink); font-weight: 600; }
+    .class-chip {
+      display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+      font-weight: 800; font-size: .95rem;
+    }
+    .cc-n { background: rgba(74, 222, 128, .12); color: var(--green); border: 1px solid rgba(74, 222, 128, .3); }
+    .cc-s { background: rgba(56, 189, 248, .12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, .3); }
+    .cc-v { background: rgba(248, 113, 113, .12); color: var(--red); border: 1px solid rgba(248, 113, 113, .3); }
+    .cc-f { background: rgba(251, 191, 36, .12); color: #fbbf24; border: 1px solid rgba(251, 191, 36, .3); }
+    .cc-q { background: rgba(148, 163, 184, .12); color: #94a3b8; border: 1px solid rgba(148, 163, 184, .3); }
+    .symbols { font-family: Consolas, "Courier New", monospace; font-size: .85rem; color: var(--brand); }
+    .table-note { color: var(--muted); font-size: .84rem; margin-top: 16px; }
+
+    /* Pipeline */
+    .pipeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .stage { position: relative; }
+    .stage .stage-num {
+      display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+      color: var(--brand); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .module-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .module-chips .chip {
+      font-family: Consolas, "Courier New", monospace; font-size: .76rem;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+      color: #a9b8ca; padding: 4px 11px; border-radius: 999px;
+    }
+
+    /* Platform */
+    .platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .module {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; transition: transform .2s ease, border-color .2s ease;
+    }
+    .module:hover { transform: translateY(-4px); border-color: rgba(45, 212, 191, 0.35); }
+    .module .icon {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none;
+      background: rgba(45, 212, 191, .1); border: 1px solid rgba(45, 212, 191, .2); color: var(--brand);
+    }
+    .module h3 { font-size: 1rem; margin-bottom: 5px; }
+    .module p { color: var(--muted); font-size: .88rem; }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
+    .faq details {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 0 22px; transition: border-color .2s;
+    }
+    .faq details[open] { border-color: rgba(45, 212, 191, 0.35); }
+    .faq summary {
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between;
+      align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; font-size: .98rem;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary .plus { color: var(--brand); font-size: 1.3rem; font-weight: 400; transition: transform .25s; flex: none; line-height: 1; }
+    .faq details[open] summary .plus { transform: rotate(45deg); }
+    .faq .answer { color: var(--muted); font-size: .93rem; padding: 0 0 20px; }
+
+    /* Animations */
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes trace { from { stroke-dashoffset: 1600; } to { stroke-dashoffset: 0; } }
+    .ecg-trace { stroke-dasharray: 1600; animation: trace 4.5s linear infinite; }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal[data-delay="1"] { transition-delay: .1s; }
+    .reveal[data-delay="2"] { transition-delay: .2s; }
+    .reveal[data-delay="3"] { transition-delay: .3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 56px 0; gap: 64px; }
+      .hero h1 { font-size: 2.5rem; }
+      .grid, .steps { grid-template-columns: repeat(2, 1fr); }
+      .dataset-grid, .pipeline { grid-template-columns: 1fr; }
+      .platform-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .stats-strip .cell:nth-child(3) { border-left: none; }
+      .stats-strip .cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .chip-a { right: 4px; }
+      .chip-b { left: 4px; }
+    }
+    @media (max-width: 560px) {
+      .grid, .steps, .platform-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.1rem; }
+      .float-chip { display: none; }
+      .section-head h2, .cta h2 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="{% url 'home' %}">
+        <span class="pulse">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l3-7 4 14 3-7h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        ECG&nbsp;AI
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#pipeline">Architecture</a>
+        <a href="#platform">Platform</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary" href="{% url 'admin:index' %}">
+        Launch Console
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="container hero">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Deep-learning powered ECG analysis</span>
+        <h1>Detect cardiac abnormalities from your <span class="grad">ECG signals</span>.</h1>
+        <p class="lead">
+          Upload an ECG recording and let our models classify arrhythmias, measure heart rate
+          and rhythm variability, and generate a clear, shareable diagnostic report.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#how">
+            Upload an ECG
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">Explore features</a>
+        </div>
+        <div class="hero-trust">
+          <span class="item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            CNN + LSTM ensemble
+          </span>
+          <span class="item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Beat-level classification
+          </span>
+          <span class="item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Exportable reports
+          </span>
+        </div>
+      </div>
+
+      <div class="monitor-wrap">
+        <div class="float-chip chip-a">
+          <span class="ic">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Normal sinus rhythm<small>Confidence 98.2%</small></span>
+        </div>
+        <div class="float-chip chip-b">
+          <span class="ic">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l3-7 4 14 3-7h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>R-peaks detected<small>42 beats analyzed</small></span>
+        </div>
+
+        <div class="ecg-card">
+          <div class="ecg-head">
+            <span class="title">Lead II — Live Preview</span>
+            <span class="badge-live"><span class="dot"></span> ANALYZING</span>
+          </div>
+          <svg class="ecg-svg" viewBox="0 0 800 200" fill="none" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2dd4bf"/>
+                <stop offset="1" stop-color="#4ade80"/>
+              </linearGradient>
+            </defs>
+            <g stroke="#334155" stroke-opacity="0.3" stroke-width="1">
+              <path d="M0 60 H800"/><path d="M0 100 H800"/><path d="M0 140 H800"/>
+              <path d="M100 0 V200"/><path d="M250 0 V200"/><path d="M400 0 V200"/><path d="M550 0 V200"/><path d="M700 0 V200"/>
+            </g>
+            <path class="ecg-trace" d="M0 100 H120
+              q 14 -18 28 0
+              H 230
+              l 12 34 l 20 -96 l 18 78
+              H 340
+              q 34 -26 68 0
+              H 470
+              q 14 -18 28 0
+              H 560
+              l 12 34 l 20 -96 l 18 78
+              H 670
+              q 34 -26 68 0
+              H 800"
+              stroke="url(#line)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="ecg-meta">
+            <div class="stat"><div class="num">72</div><div class="label">BPM</div></div>
+            <div class="stat"><div class="num">0.14<small>s</small></div><div class="label">PR interval</div></div>
+            <div class="stat"><div class="num">0.36<small>s</small></div><div class="label">QT interval</div></div>
+            <div class="stat"><div class="num">Sinus</div><div class="label">Rhythm</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="container reveal">
+      <div class="stats-strip">
+        <div class="cell"><div class="value">5</div><div class="cap">AAMI beat classes</div></div>
+        <div class="cell"><div class="value">CNN·LSTM</div><div class="cap">Hybrid deep models</div></div>
+        <div class="cell"><div class="value">MIT-BIH</div><div class="cap">Reference dataset</div></div>
+        <div class="cell"><div class="value">6</div><div class="cap">Platform modules</div></div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Capabilities</span>
+          <h2>Everything you need to analyze an ECG</h2>
+          <p>A complete pipeline — from raw signal to structured diagnostic report.</p>
+        </div>
+        <div class="grid">
+          <div class="feature reveal">
+            <div class="icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Arrhythmia Detection</h3>
+            <p>CNN &amp; LSTM models trained to classify beats and flag abnormal rhythms.</p>
+          </div>
+          <div class="feature reveal" data-delay="1">
+            <div class="icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12h3l2-5 4 10 2-5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Signal Preprocessing</h3>
+            <p>Noise filtering, baseline removal, and R-peak detection before inference.</p>
+          </div>
+          <div class="feature reveal" data-delay="2">
+            <div class="icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.7-9.3-9.2C1.2 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 6 3.5 4.5 7.3C19.5 16.3 12 21 12 21z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Rhythm &amp; HRV</h3>
+            <p>Heart-rate variability and RR-interval analysis for deeper insight.</p>
+          </div>
+          <div class="feature reveal" data-delay="3">
+            <div class="icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 3h6a1 1 0 0 1 1 1v1h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Diagnostic Reports</h3>
+            <p>Clear, exportable reports with findings, metrics, and confidence scores.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dataset -->
+    <section id="dataset">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Data</span>
+          <h2>Built on the MIT-BIH Arrhythmia Database</h2>
+          <p>The standard public benchmark for arrhythmia research — our reference dataset for training and evaluation.</p>
+        </div>
+
+        <div class="dataset-grid">
+          <div class="panel reveal">
+            <h3>About the dataset</h3>
+            <p>
+              The MIT-BIH Arrhythmia Database (Beth Israel Hospital, 1975–1979) is the most widely used
+              open benchmark for ECG arrhythmia detection, distributed via PhysioNet.
+            </p>
+            <ul class="fact-list">
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>48 half-hour recordings</strong> from 47 subjects, chosen to cover both common rhythms and rare but clinically significant arrhythmias.</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Two leads per record</strong> — typically modified lead II (MLII) plus V1, V2 or V5.</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Digitized at 360 Hz</strong> with 11-bit resolution over a 10 mV range.</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>~110,000 expert beat annotations</strong>, independently labeled by cardiologists — the ground truth for supervised training.</span>
+              </li>
+            </ul>
+            <div class="note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8h.01M12 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Research prototype: dataset ingestion into <code>data/raw/mitdb</code> is in progress. No trained-model results are reported yet.</span>
+            </div>
+          </div>
+
+          <div class="reveal" data-delay="1">
+            <div class="mini-stats">
+              <div class="cell"><div class="value">48</div><div class="cap">ECG recordings</div></div>
+              <div class="cell"><div class="value">360 Hz</div><div class="cap">Sampling rate</div></div>
+              <div class="cell"><div class="value">2</div><div class="cap">Leads per record</div></div>
+              <div class="cell"><div class="value">~110k</div><div class="cap">Annotated beats</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Beat classes — AAMI EC57 mapping</h3>
+          <p>MIT-BIH's fine-grained beat symbols are grouped into the five clinically meaningful classes recommended by the AAMI EC57 standard, so results are comparable with published research.</p>
+          <div class="class-table-wrap">
+            <table class="class-table">
+              <thead>
+                <tr><th>Class</th><th>Meaning</th><th>MIT-BIH symbols</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="class-chip cc-n">N</span></td>
+                  <td><span class="desc">Normal</span> — normal beats and bundle-branch block beats</td>
+                  <td class="symbols">N · L · R · e · j</td>
+                </tr>
+                <tr>
+                  <td><span class="class-chip cc-s">S</span></td>
+                  <td><span class="desc">Supraventricular ectopic</span> — atrial and junctional premature beats</td>
+                  <td class="symbols">A · a · J · S</td>
+                </tr>
+                <tr>
+                  <td><span class="class-chip cc-v">V</span></td>
+                  <td><span class="desc">Ventricular ectopic</span> — premature ventricular contractions and ventricular escape beats</td>
+                  <td class="symbols">V · E</td>
+                </tr>
+                <tr>
+                  <td><span class="class-chip cc-f">F</span></td>
+                  <td><span class="desc">Fusion</span> — fusion of ventricular and normal beats</td>
+                  <td class="symbols">F</td>
+                </tr>
+                <tr>
+                  <td><span class="class-chip cc-q">Q</span></td>
+                  <td><span class="desc">Unknown / paced</span> — paced, fusion-of-paced, or unclassifiable beats</td>
+                  <td class="symbols">/ · f · Q</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Class imbalance is expected (N beats dominate), so evaluation will emphasize per-class precision, recall and F1 — not accuracy alone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Workflow</span>
+          <h2>How it works</h2>
+          <p>From upload to diagnosis in four simple steps.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <span class="tag">01</span>
+            <div class="num">1</div>
+            <h3>Upload recording</h3>
+            <p>Provide a single or multi-lead ECG file in a supported format.</p>
+          </div>
+          <div class="step reveal" data-delay="1">
+            <span class="tag">02</span>
+            <div class="num">2</div>
+            <h3>Preprocess</h3>
+            <p>Automatic filtering, normalization, and beat segmentation.</p>
+          </div>
+          <div class="step reveal" data-delay="2">
+            <span class="tag">03</span>
+            <div class="num">3</div>
+            <h3>Classify</h3>
+            <p>Deep models detect arrhythmias and measure rhythm metrics.</p>
+          </div>
+          <div class="step reveal" data-delay="3">
+            <span class="tag">04</span>
+            <div class="num">4</div>
+            <h3>Review report</h3>
+            <p>Inspect findings and confidence, then export or share.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="pipeline">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Architecture</span>
+          <h2>Inside the analysis engine</h2>
+          <p>The <code>ai_engine</code> package is organized into three cooperating stages, from raw signal to evaluated prediction.</p>
+        </div>
+        <div class="pipeline">
+          <div class="panel stage reveal">
+            <span class="stage-num">Stage 01 — Preprocessing</span>
+            <h3>Clean &amp; segment the signal</h3>
+            <p>Recordings are loaded, denoised and baseline-corrected, then R-peaks are detected so the signal can be split into individual beats and normalized for the models.</p>
+            <div class="module-chips">
+              <span class="chip">loader</span><span class="chip">filters</span><span class="chip">peaks</span><span class="chip">segmentation</span><span class="chip">normalization</span>
+            </div>
+          </div>
+          <div class="panel stage reveal" data-delay="1">
+            <span class="stage-num">Stage 02 — Classification</span>
+            <h3>CNN + LSTM beat models</h3>
+            <p>A convolutional network learns beat morphology, while a recurrent network models rhythm context across beat sequences. A predictor combines them into per-beat class probabilities.</p>
+            <div class="module-chips">
+              <span class="chip">cnn</span><span class="chip">lstm</span><span class="chip">predictor</span><span class="chip">inference</span>
+            </div>
+          </div>
+          <div class="panel stage reveal" data-delay="2">
+            <span class="stage-num">Stage 03 — Rhythm &amp; evaluation</span>
+            <h3>Measure &amp; validate</h3>
+            <p>Heart rate, RR-interval and rhythm analysis complement the beat labels. Evaluation computes per-class metrics and confusion matrices against the expert annotations.</p>
+            <div class="module-chips">
+              <span class="chip">heart_rate</span><span class="chip">rr_analysis</span><span class="chip">rhythm_detection</span><span class="chip">metrics</span><span class="chip">confusion_matrix</span>
+            </div>
+          </div>
+        </div>
+        <div class="note reveal" style="max-width:780px;margin:24px auto 0;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8h.01M12 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Engine modules are under active thesis development. Training scripts (<code>train_cnn</code>, <code>train_lstm</code>) and model checkpoints will live in <code>model_artifacts/</code>; experiment results in <code>research/</code>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform -->
+    <section id="platform">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Platform</span>
+          <h2>Six modules, one workflow</h2>
+          <p>The Django platform is structured around the full lifecycle of an ECG analysis.</p>
+        </div>
+        <div class="platform-grid">
+          <div class="module reveal">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div><h3>Accounts</h3><p>Researcher access and authentication for the analysis console.</p></div>
+          </div>
+          <div class="module reveal" data-delay="1">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5.5" rx="8" ry="2.8" stroke="currentColor" stroke-width="1.8"/><path d="M4 5.5v13c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-13M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <div><h3>Datasets</h3><p>Manage reference datasets such as MIT-BIH, with splits for training and testing.</p></div>
+          </div>
+          <div class="module reveal" data-delay="2">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h3l2-5 4 10 2-5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div><h3>Recordings</h3><p>Upload and browse ECG recordings with lead and duration metadata.</p></div>
+          </div>
+          <div class="module reveal">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div><h3>Annotations</h3><p>Beat-level labels — expert ground truth and model predictions side by side.</p></div>
+          </div>
+          <div class="module reveal" data-delay="1">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div><h3>Detection</h3><p>Run the preprocessing + classification pipeline on a recording and track results.</p></div>
+          </div>
+          <div class="module reveal" data-delay="2">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div><h3>Reports</h3><p>Structured diagnostic summaries with rhythm metrics and confidence scores.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">FAQ</span>
+          <h2>Frequently asked questions</h2>
+          <p>What this project is, what it measures, and where it's headed.</p>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>Is this a medical device?<span class="plus">+</span></summary>
+            <div class="answer">No. ECG AI is an academic thesis project for automated ECG interpretation research. Its outputs are experimental and must not be used for clinical diagnosis or treatment decisions.</div>
+          </details>
+          <details>
+            <summary>Which data formats will be supported?<span class="plus">+</span></summary>
+            <div class="answer">The pipeline is being built around WFDB-format records (the native format of the MIT-BIH database on PhysioNet). Support for additional import formats, such as CSV exports from ECG devices, is on the roadmap.</div>
+          </details>
+          <details>
+            <summary>How are beats classified?<span class="plus">+</span></summary>
+            <div class="answer">Each detected beat is assigned to one of the five AAMI EC57 classes (N, S, V, F, Q). A CNN captures the shape of the beat, and an LSTM adds context from neighboring beats — combining morphology and rhythm the way a clinician reads a strip.</div>
+          </details>
+          <details>
+            <summary>How will the models be evaluated?<span class="plus">+</span></summary>
+            <div class="answer">Against the database's expert annotations, using per-class precision, recall and F1 plus confusion matrices, following AAMI EC57 reporting recommendations. Because normal beats dominate the data, overall accuracy alone would be misleading.</div>
+          </details>
+          <details>
+            <summary>Where do results live?<span class="plus">+</span></summary>
+            <div class="answer">Detection runs, beat annotations and reports are managed by the Django platform, while trained model checkpoints are versioned in <code>model_artifacts/</code> and experiment tables and figures in <code>research/</code> for the thesis write-up.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="about">
+      <div class="container">
+        <div class="cta reveal">
+          <h2>Ready to analyze an ECG?</h2>
+          <p>Start a detection run from the console, or explore the platform's datasets, recordings, and reports.</p>
+          <a class="btn btn-primary" href="{% url 'admin:index' %}">
+            Open the console
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="foot-brand">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l3-7 4 14 3-7h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ECG AI — Thesis Project
+      </span>
+      <span>&copy; 2026 · Built for automated ECG interpretation &amp; research.</span>
+    </div>
+  </footer>
+
+  <script src="{% static 'vendor/three.min.js' %}"></script>
+  <script>
+    // Scroll-reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- 3D scene: beating particle heart + ambient dust ----
+    (function () {
+      const canvas = document.getElementById('bg3d');
+      if (typeof THREE === 'undefined') { canvas.style.display = 'none'; return; }
+      let renderer;
+      try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); }
+      catch (e) { canvas.style.display = 'none'; return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 16);
+
+      // Point cloud sampled from the implicit 3D heart surface
+      // (x^2 + 9/4 y^2 + z^2 - 1)^3 - x^2 z^3 - 9/80 y^2 z^3 = 0  (z up)
+      const f = (x, y, z) => {
+        const a = x * x + 2.25 * y * y + z * z - 1;
+        return a * a * a - x * x * z * z * z - 0.1125 * y * y * z * z * z;
+      };
+      const pos = [], col = [];
+      const cTeal = new THREE.Color('#2dd4bf'), cGreen = new THREE.Color('#4ade80');
+      let tries = 0;
+      while (pos.length < 4500 * 3 && tries < 500000) {
+        tries++;
+        const x = (Math.random() * 2 - 1) * 1.4;
+        const y = (Math.random() * 2 - 1) * 1.4;
+        const z = (Math.random() * 2 - 1) * 1.4;
+        if (Math.abs(f(x, y, z)) < 0.04) {
+          pos.push(x * 2.8, z * 2.8, y * 2.8);
+          const c = cTeal.clone().lerp(cGreen, (z + 1.4) / 2.8);
+          col.push(c.r, c.g, c.b);
+        }
+      }
+      const heartGeo = new THREE.BufferGeometry();
+      heartGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      heartGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      const heartMat = new THREE.PointsMaterial({
+        size: 0.07, vertexColors: true, transparent: true, opacity: 0.75,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const heart = new THREE.Points(heartGeo, heartMat);
+      const heartGroup = new THREE.Group();
+      heartGroup.add(heart);
+      scene.add(heartGroup);
+
+      // Ambient floating dust
+      const dustPos = [];
+      for (let i = 0; i < 350; i++) {
+        dustPos.push((Math.random() * 2 - 1) * 22, (Math.random() * 2 - 1) * 12, (Math.random() * 2 - 1) * 10 - 2);
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute('position', new THREE.Float32BufferAttribute(dustPos, 3));
+      const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+        size: 0.05, color: 0x2dd4bf, transparent: true, opacity: 0.35,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      scene.add(dust);
+
+      function layout() {
+        renderer.setSize(innerWidth, innerHeight, false);
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        if (innerWidth > 960) { heartGroup.position.set(6.2, 0.4, 0); heartMat.opacity = 0.75; }
+        else { heartGroup.position.set(0, 3.4, -6); heartMat.opacity = 0.3; }
+      }
+      layout();
+      addEventListener('resize', layout);
+
+      let mx = 0, my = 0;
+      addEventListener('mousemove', (e) => {
+        mx = e.clientX / innerWidth - 0.5;
+        my = e.clientY / innerHeight - 0.5;
+      });
+
+      const clock = new THREE.Clock();
+      function renderFrame() {
+        const t = clock.getElapsedTime();
+        heartGroup.rotation.y = t * 0.35;
+        // Double-thump heartbeat pulse
+        const p = (t % 1.1) / 1.1;
+        const beat = Math.exp(-Math.pow((p - 0.15) / 0.06, 2)) + 0.55 * Math.exp(-Math.pow((p - 0.38) / 0.07, 2));
+        const s = 1 + 0.06 * beat;
+        heart.scale.set(s, s, s);
+        dust.rotation.y = t * 0.02;
+        camera.position.x += (mx * 1.6 - camera.position.x) * 0.04;
+        camera.position.y += (-my * 1.0 - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      }
+
+      if (reducedMotion) {
+        renderFrame(); // single static frame
+      } else {
+        (function loop() {
+          const fade = Math.max(0, 1 - scrollY / (innerHeight * 0.9));
+          canvas.style.opacity = fade;
+          if (fade > 0) renderFrame(); // skip GPU work once scrolled past hero
+          requestAnimationFrame(loop);
+        })();
+      }
+    })();
+
+    // ---- 3D tilt on cards ----
+    if (!reducedMotion) {
+      document.querySelectorAll('.ecg-card, .feature, .step, .module').forEach((card) => {
+        const strength = card.classList.contains('ecg-card') ? 8 : 5;
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform =
+            'perspective(900px) rotateX(' + (-py * strength).toFixed(2) + 'deg) rotateY(' +
+            (px * strength).toFixed(2) + 'deg) translateY(-4px)';
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+    }
+  </script>
+</body>
+</html>

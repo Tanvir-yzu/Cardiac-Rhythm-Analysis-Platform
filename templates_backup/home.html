@@ -1,0 +1,340 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECG AI — Intelligent ECG Detection &amp; Arrhythmia Analysis</title>
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #0d9488;
+      --brand-dark: #0f766e;
+      --accent: #ef4444;
+      --line: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--line);
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    .logo .pulse {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand), #14b8a6);
+      display: grid; place-items: center; color: #fff;
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 16px rgba(13, 148, 136, .35); }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: #fff; }
+    .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px;
+      align-items: center; padding: 72px 0 60px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(13, 148, 136, .1); color: var(--brand-dark);
+      padding: 6px 14px; border-radius: 999px; font-size: .82rem; font-weight: 600;
+    }
+    .hero h1 { font-size: 3rem; line-height: 1.1; letter-spacing: -0.02em; margin: 20px 0 16px; }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--brand), #22c55e);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { color: var(--muted); font-size: 1.12rem; max-width: 46ch; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* ECG card */
+    .ecg-card {
+      background: linear-gradient(160deg, #0f172a, #134e4a);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      color: #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+    .ecg-card::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 10%, rgba(20, 184, 166, .35), transparent 55%);
+      pointer-events: none;
+    }
+    .ecg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; position: relative; z-index: 1; }
+    .ecg-head .title { font-weight: 600; font-size: .9rem; letter-spacing: .02em; }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600;
+      color: #4ade80; background: rgba(74, 222, 128, .12); padding: 4px 10px; border-radius: 999px;
+    }
+    .badge-live .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; animation: blink 1.2s infinite; }
+    .ecg-svg { width: 100%; height: auto; display: block; position: relative; z-index: 1; }
+    .ecg-meta { display: flex; justify-content: space-between; margin-top: 12px; position: relative; z-index: 1; }
+    .ecg-meta .stat { text-align: center; }
+    .ecg-meta .stat .num { font-size: 1.35rem; font-weight: 700; color: #fff; }
+    .ecg-meta .stat .label { font-size: .72rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .04em; }
+
+    /* Section shared */
+    section { padding: 56px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
+    .section-head h2 { font-size: 2rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); }
+
+    /* Features */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .feature {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease;
+    }
+    .feature:hover { transform: translateY(-4px); border-color: var(--brand); }
+    .feature .icon {
+      width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+      background: rgba(13, 148, 136, .12); color: var(--brand); margin-bottom: 16px; font-size: 1.4rem;
+    }
+    .feature h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .feature p { color: var(--muted); font-size: .93rem; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; position: relative; }
+    .step .num {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff;
+      display: grid; place-items: center; font-weight: 700; margin-bottom: 14px;
+    }
+    .step h3 { font-size: 1.02rem; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: .92rem; }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, var(--brand-dark), #14b8a6);
+      border-radius: var(--radius); color: #fff; text-align: center; padding: 56px 24px;
+    }
+    .cta h2 { font-size: 2rem; margin-bottom: 12px; }
+    .cta p { opacity: .9; max-width: 520px; margin: 0 auto 26px; }
+    .cta .btn-primary { background: #fff; color: var(--brand-dark); box-shadow: none; }
+    .cta .btn-primary:hover { background: #e6fffb; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .88rem; }
+    footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+    @keyframes trace {
+      from { stroke-dashoffset: 1200; }
+      to { stroke-dashoffset: 0; }
+    }
+    .ecg-trace {
+      stroke-dasharray: 1200; stroke-dashoffset: 0;
+      animation: trace 4s linear infinite;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid, .steps { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 2.3rem; }
+    }
+    @media (max-width: 560px) {
+      .grid, .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="{% url 'home' %}">
+        <span class="pulse">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l3-7 4 14 3-7h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        ECG&nbsp;AI
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="btn btn-primary" href="{% url 'admin:index' %}">Launch Console</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="container hero">
+      <div>
+        <span class="eyebrow">
+          <span class="badge-live" style="background:transparent;padding:0"><span class="dot" style="background:var(--brand)"></span></span>
+          Deep-learning powered ECG analysis
+        </span>
+        <h1>Detect cardiac abnormalities from your <span class="grad">ECG signals</span>.</h1>
+        <p class="lead">
+          Upload an ECG recording and let our models classify arrhythmias, measure heart rate
+          and rhythm variability, and generate a clear, shareable diagnostic report.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#how">Upload an ECG</a>
+          <a class="btn btn-ghost" href="#features">Explore features</a>
+        </div>
+      </div>
+
+      <div class="ecg-card">
+        <div class="ecg-head">
+          <span class="title">Lead II — Live Preview</span>
+          <span class="badge-live"><span class="dot"></span> ANALYZING</span>
+        </div>
+        <svg class="ecg-svg" viewBox="0 0 800 200" fill="none" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#14b8a6"/>
+              <stop offset="1" stop-color="#4ade80"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#1e293b" stroke-opacity="0.35" stroke-width="1">
+            <path d="M0 60 H800"/><path d="M0 100 H800"/><path d="M0 140 H800"/>
+            <path d="M100 0 V200"/><path d="M250 0 V200"/><path d="M400 0 V200"/><path d="M550 0 V200"/><path d="M700 0 V200"/>
+          </g>
+          <path class="ecg-trace" d="M0 100 H120
+            q 14 -18 28 0
+            H 230
+            l 12 34 l 20 -96 l 18 78
+            H 340
+            q 34 -26 68 0
+            H 470
+            q 14 -18 28 0
+            H 560
+            l 12 34 l 20 -96 l 18 78
+            H 670
+            q 34 -26 68 0
+            H 800"
+            stroke="url(#line)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="ecg-meta">
+          <div class="stat"><div class="num">72</div><div class="label">BPM</div></div>
+          <div class="stat"><div class="num">0.14s</div><div class="label">PR interval</div></div>
+          <div class="stat"><div class="num">0.36s</div><div class="label">QT interval</div></div>
+          <div class="stat"><div class="num">Sinus</div><div class="label">Rhythm</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything you need to analyze an ECG</h2>
+          <p>A complete pipeline — from raw signal to structured diagnostic report.</p>
+        </div>
+        <div class="grid">
+          <div class="feature">
+            <div class="icon">&#9889;</div>
+            <h3>Arrhythmia Detection</h3>
+            <p>CNN &amp; LSTM models trained to classify beats and flag abnormal rhythms.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">&#10010;</div>
+            <h3>Signal Preprocessing</h3>
+            <p>Noise filtering, baseline removal, and R-peak detection before inference.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">&#9825;</div>
+            <h3>Rhythm &amp; HRV</h3>
+            <p>Heart-rate variability and RR-interval analysis for deeper insight.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">&#128203;</div>
+            <h3>Diagnostic Reports</h3>
+            <p>Clear, exportable reports with findings, metrics, and confidence scores.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>From upload to diagnosis in four simple steps.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Upload recording</h3>
+            <p>Provide a single or multi-lead ECG file in a supported format.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Preprocess</h3>
+            <p>Automatic filtering, normalization, and beat segmentation.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Classify</h3>
+            <p>Deep models detect arrhythmias and measure rhythm metrics.</p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <h3>Review report</h3>
+            <p>Inspect findings and confidence, then export or share.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="about">
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to analyze an ECG?</h2>
+          <p>Start a detection run from the console, or explore the platform's datasets, recordings, and reports.</p>
+          <a class="btn btn-primary" href="{% url 'admin:index' %}">Open the console</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>&copy; 2026 ECG AI — Thesis Project</span>
+      <span>Built for automated ECG interpretation &amp; research.</span>
+    </div>
+  </footer>
+</body>
+</html>
