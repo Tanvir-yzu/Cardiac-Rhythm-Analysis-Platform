@@ -1,0 +1,25 @@
+### Comparative Evaluation of R-Peak Detection Methods
+
+Two R-peak detection approaches were evaluated using all 48 records of the MIT-BIH Arrhythmia Database. The first approach used a custom signal-processing method based on Butterworth bandpass filtering and peak detection. The second approach used the WFDB XQRS algorithm.
+
+Both approaches were evaluated using the same reference beat annotations and a matching tolerance of 100 ms.
+
+The custom detector achieved a micro sensitivity of 97.26%, positive predictive value of 66.24%, and F1-score of 78.81%. In comparison, the XQRS detector achieved a micro sensitivity of 99.17%, positive predictive value of 99.28%, and F1-score of 99.22%.
+
+These results indicate that XQRS provided substantially more reliable R-peak detection across the evaluated records, particularly in reducing false-positive detections. Therefore, XQRS was selected as the primary R-peak detection method for subsequent ECG processing experiments.
+
+**Note:** These metrics evaluate R-peak detection performance and do not represent arrhythmia classification accuracy.
+
+
+
+### CNN Version 4 Experimental Evaluation
+
+CNN Version 4 was developed using the original training data distribution and square-root inverse-frequency class weighting with the CrossEntropyLoss function. Unlike Version 3, this experiment did not use WeightedRandomSampler or Focal Loss. Model selection was performed exclusively using validation Macro F1.
+
+The final evaluation on the patient-wise test set of 16,107 ECG beats achieved an accuracy of 85.53%, a Macro F1-score of 48.62%, and a Weighted F1-score of 87.46%.
+
+The model achieved an F1-score of 0.91 for the Normal (N) class, 0.53 for the Ventricular ectopic (V) class, and 1.00 for the Unknown (Q) class. However, it failed to correctly classify the Supraventricular ectopic (S) and Fusion (F) classes.
+
+The confusion matrix indicates substantial misclassification of normal beats as ventricular ectopic beats. This suggests that the model still faces challenges in distinguishing minority arrhythmia classes from the dominant normal class.
+
+Compared with the previous experiments, CNN Version 4 performed better than Version 3 in Macro F1-score but did not outperform Version 2. Therefore, CNN Version 2 remains the best-performing model among the four evaluated CNN configurations based on the current test results.

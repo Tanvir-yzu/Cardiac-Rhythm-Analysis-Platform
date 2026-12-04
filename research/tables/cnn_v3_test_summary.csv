@@ -1,0 +1,2 @@
+model,test_samples,accuracy,macro_f1,weighted_f1,best_epoch,best_validation_macro_f1,normalization_mean,normalization_std
+CNN_V3,16107,0.8317501707332215,0.47784882511175714,0.8570981430238216,8,0.6635173162140219,-0.34406527876853943,0.47244516015052795
