@@ -1,0 +1,8 @@
+record,annotation_sample,annotation_symbol,aami_label,morphology_contaminated,manual_morphology_exclusion,split
+207,14522,L,N,1,0,test
+207,19579,R,N,1,0,test
+207,87039,L,N,1,0,test
+207,89131,R,N,1,0,test
+207,96905,L,N,1,0,test
+207,101423,L,N,0,1,test
+207,554577,L,N,1,0,test

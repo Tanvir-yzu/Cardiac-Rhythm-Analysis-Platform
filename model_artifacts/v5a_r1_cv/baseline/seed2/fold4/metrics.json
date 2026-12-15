@@ -1,0 +1,276 @@
+{
+  "arm": "baseline",
+  "seed": 2,
+  "held_out_fold": 4,
+  "inner_validation_fold": 0,
+  "best_epoch": 10,
+  "epochs_run": 25,
+  "minutes": 1.35,
+  "rr_feature_names": [
+    "log_pre_rr",
+    "log_post_rr",
+    "log_local_median_rr",
+    "pre_rr_ratio",
+    "post_rr_ratio"
+  ],
+  "rr_preprocessor": {
+    "medians": [
+      6.586171627044678,
+      6.586171627044678,
+      6.578479290008545,
+      1.0,
+      0.9960784316062927
+    ],
+    "means": [
+      6.586640599618425,
+      6.586573756463802,
+      6.590763684942453,
+      1.008483132640741,
+      1.0330120568168137
+    ],
+    "stds": [
+      0.28282107418700403,
+      0.2827915266025225,
+      0.24277871080748484,
+      0.1683326994143267,
+      0.29987898857170486
+    ]
+  },
+  "class_counts": {
+    "fit": [
+      25793,
+      616,
+      2066,
+      29
+    ],
+    "inner_validation": [
+      9601,
+      99,
+      993,
+      372
+    ],
+    "held_out": [
+      8813,
+      101,
+      531,
+      11
+    ]
+  },
+  "patients": {
+    "fit": [
+      "patient_106",
+      "patient_108",
+      "patient_109",
+      "patient_114",
+      "patient_116",
+      "patient_122",
+      "patient_124",
+      "patient_203",
+      "patient_207",
+      "patient_209",
+      "patient_215",
+      "patient_223"
+    ],
+    "inner_validation": [
+      "patient_101",
+      "patient_115",
+      "patient_208",
+      "patient_220",
+      "patient_230"
+    ],
+    "held_out": [
+      "patient_112",
+      "patient_118",
+      "patient_119",
+      "patient_205"
+    ]
+  },
+  "environment": {
+    "torch": "2.14.1+cu132",
+    "cuda": "13.2",
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "fit": {
+    "accuracy": 0.996421554869492,
+    "macro_f1": 0.9290524060926838,
+    "weighted_f1": 0.9964778212082013,
+    "per_class": {
+      "N": {
+        "precision_ppv": 0.9994947924762941,
+        "recall_sensitivity": 0.9971310045361145,
+        "specificity": 0.9952047215049797,
+        "f1": 0.998311499272198,
+        "support": 25793
+      },
+      "S": {
+        "precision_ppv": 0.932824427480916,
+        "recall_sensitivity": 0.9918831168831169,
+        "specificity": 0.9984222604704532,
+        "f1": 0.9614476789929189,
+        "support": 616
+      },
+      "V": {
+        "precision_ppv": 0.9836617011052379,
+        "recall_sensitivity": 0.9908034849951597,
+        "specificity": 0.9987139723125804,
+        "f1": 0.9872196768748492,
+        "support": 2066
+      },
+      "F": {
+        "precision_ppv": 0.6944444444444444,
+        "recall_sensitivity": 0.8620689655172413,
+        "specificity": 0.9996136962247586,
+        "f1": 0.7692307692307693,
+        "support": 29
+      }
+    },
+    "confusion_matrix": [
+      [
+        25719,
+        44,
+        28,
+        2
+      ],
+      [
+        3,
+        611,
+        2,
+        0
+      ],
+      [
+        10,
+        0,
+        2047,
+        9
+      ],
+      [
+        0,
+        0,
+        4,
+        25
+      ]
+    ]
+  },
+  "inner_validation": {
+    "accuracy": 0.9627654767284229,
+    "macro_f1": 0.7090255220604421,
+    "weighted_f1": 0.9484557920486983,
+    "per_class": {
+      "N": {
+        "precision_ppv": 0.9781163718171593,
+        "recall_sensitivity": 0.9962503905843141,
+        "specificity": 0.8538251366120219,
+        "f1": 0.9871001031991744,
+        "support": 9601
+      },
+      "S": {
+        "precision_ppv": 0.8686868686868687,
+        "recall_sensitivity": 0.8686868686868687,
+        "specificity": 0.9988145175998541,
+        "f1": 0.8686868686868687,
+        "support": 99
+      },
+      "V": {
+        "precision_ppv": 0.8424190800681431,
+        "recall_sensitivity": 0.9959718026183283,
+        "specificity": 0.9816322478157268,
+        "f1": 0.912782648823258,
+        "support": 993
+      },
+      "F": {
+        "precision_ppv": 1.0,
+        "recall_sensitivity": 0.03494623655913978,
+        "specificity": 1.0,
+        "f1": 0.06753246753246753,
+        "support": 372
+      }
+    },
+    "confusion_matrix": [
+      [
+        9565,
+        12,
+        24,
+        0
+      ],
+      [
+        12,
+        86,
+        1,
+        0
+      ],
+      [
+        4,
+        0,
+        989,
+        0
+      ],
+      [
+        198,
+        1,
+        160,
+        13
+      ]
+    ]
+  },
+  "held_out": {
+    "accuracy": 0.9128595600676819,
+    "macro_f1": 0.47334304966029717,
+    "weighted_f1": 0.9387800867183802,
+    "per_class": {
+      "N": {
+        "precision_ppv": 0.9970439709323808,
+        "recall_sensitivity": 0.9185294451378645,
+        "specificity": 0.9626749611197511,
+        "f1": 0.956177651783605,
+        "support": 8813
+      },
+      "S": {
+        "precision_ppv": 0.75,
+        "recall_sensitivity": 0.0594059405940594,
+        "specificity": 0.9997862105825761,
+        "f1": 0.11009174311926606,
+        "support": 101
+      },
+      "V": {
+        "precision_ppv": 0.7051792828685259,
+        "recall_sensitivity": 1.0,
+        "specificity": 0.9751260504201681,
+        "f1": 0.8271028037383178,
+        "support": 531
+      },
+      "F": {
+        "precision_ppv": 0.0,
+        "recall_sensitivity": 0.0,
+        "specificity": 0.9390153520381154,
+        "f1": 0.0,
+        "support": 11
+      }
+    },
+    "confusion_matrix": [
+      [
+        8095,
+        2,
+        140,
+        576
+      ],
+      [
+        14,
+        6,
+        81,
+        0
+      ],
+      [
+        0,
+        0,
+        531,
+        0
+      ],
+      [
+        10,
+        0,
+        1,
+        0
+      ]
+    ]
+  }
+}

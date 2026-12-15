@@ -1,0 +1,2 @@
+model,test_samples,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,best_epoch,best_validation_macro_f1,normalization_mean,normalization_std,loss,class_weight_method,sampler,focal_loss
+CNN_V4,16107,0.8552803129074316,0.4696945152525743,0.5479275893574496,0.4862298309555927,0.8745611850637153,4,0.632685539098589,-0.34406527876853943,0.47244516015052795,ClassWeightedCrossEntropy,sqrt_inverse_frequency,None,False

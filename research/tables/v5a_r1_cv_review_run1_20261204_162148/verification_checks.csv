@@ -1,0 +1,399 @@
+area,item,reported,recomputed,match,source
+dataset,DS1 beats,49025,49025,True,ds1_clean_inputs.npz
+dataset,DS1 N beats,,44207,True,ds1_clean_inputs.npz
+dataset,DS1 S beats,,816,True,ds1_clean_inputs.npz
+dataset,DS1 V beats,,3590,True,ds1_clean_inputs.npz
+dataset,DS1 F beats,,412,True,ds1_clean_inputs.npz
+per-run,baseline s0 f0 held-out macroF1 (metrics.json),0.8128112577388206,0.8128112577388206,True,baseline/seed0/fold0/metrics.json
+per-run,baseline s0 f0 held-out CM,"[[9532, 11, 9, 49], [19, 67, 2, 11], [7, 0, 986, 0], [85, 0, 116, 171]]","[[9532, 11, 9, 49], [19, 67, 2, 11], [7, 0, 986, 0], [85, 0, 116, 171]]",True,baseline/seed0/fold0/metrics.json
+per-run,baseline s0 f1 held-out macroF1 (metrics.json),0.6605606274044624,0.6605606274044624,True,baseline/seed0/fold1/metrics.json
+per-run,baseline s0 f1 held-out CM,"[[8682, 0, 216, 20], [153, 231, 0, 0], [28, 0, 637, 3], [1, 0, 0, 1]]","[[8682, 0, 216, 20], [153, 231, 0, 0], [28, 0, 637, 3], [1, 0, 0, 1]]",True,baseline/seed0/fold1/metrics.json
+per-run,baseline s0 f2 held-out macroF1 (metrics.json),0.46594736797661984,0.46594736797661984,True,baseline/seed0/fold2/metrics.json
+per-run,baseline s0 f2 held-out CM,"[[7978, 251, 6, 276], [41, 18, 47, 5], [53, 99, 518, 31], [10, 1, 8, 3]]","[[7978, 251, 6, 276], [41, 18, 47, 5], [53, 99, 518, 31], [10, 1, 8, 3]]",True,baseline/seed0/fold2/metrics.json
+per-run,baseline s0 f3 held-out macroF1 (metrics.json),0.30752603783794463,0.30752603783794463,True,baseline/seed0/fold3/metrics.json
+per-run,baseline s0 f3 held-out CM,"[[5026, 1959, 1362, 17], [0, 9, 112, 0], [17, 6, 671, 3], [2, 1, 2, 0]]","[[5026, 1959, 1362, 17], [0, 9, 112, 0], [17, 6, 671, 3], [2, 1, 2, 0]]",True,baseline/seed0/fold3/metrics.json
+per-run,baseline s0 f4 held-out macroF1 (metrics.json),0.5058108479575933,0.5058108479575933,True,baseline/seed0/fold4/metrics.json
+per-run,baseline s0 f4 held-out CM,"[[8670, 2, 9, 132], [37, 5, 56, 3], [0, 0, 531, 0], [10, 0, 1, 0]]","[[8670, 2, 9, 132], [37, 5, 56, 3], [0, 0, 531, 0], [10, 0, 1, 0]]",True,baseline/seed0/fold4/metrics.json
+per-run,baseline s1 f0 held-out macroF1 (metrics.json),0.5933344168328211,0.5933344168328211,True,baseline/seed1/fold0/metrics.json
+per-run,baseline s1 f0 held-out CM,"[[9154, 0, 25, 422], [12, 23, 8, 56], [24, 2, 966, 1], [156, 0, 154, 62]]","[[9154, 0, 25, 422], [12, 23, 8, 56], [24, 2, 966, 1], [156, 0, 154, 62]]",True,baseline/seed1/fold0/metrics.json
+per-run,baseline s1 f1 held-out macroF1 (metrics.json),0.44552618485166784,0.44552618485166784,True,baseline/seed1/fold1/metrics.json
+per-run,baseline s1 f1 held-out CM,"[[8050, 0, 379, 489], [367, 15, 1, 1], [7, 1, 657, 3], [0, 0, 0, 2]]","[[8050, 0, 379, 489], [367, 15, 1, 1], [7, 1, 657, 3], [0, 0, 0, 2]]",True,baseline/seed1/fold1/metrics.json
+per-run,baseline s1 f2 held-out macroF1 (metrics.json),0.5268046850868658,0.5268046850868658,True,baseline/seed1/fold2/metrics.json
+per-run,baseline s1 f2 held-out CM,"[[8462, 10, 5, 34], [38, 11, 61, 1], [33, 35, 602, 31], [11, 0, 6, 5]]","[[8462, 10, 5, 34], [38, 11, 61, 1], [33, 35, 602, 31], [11, 0, 6, 5]]",True,baseline/seed1/fold2/metrics.json
+per-run,baseline s1 f3 held-out macroF1 (metrics.json),0.2865004638214671,0.2865004638214671,True,baseline/seed1/fold3/metrics.json
+per-run,baseline s1 f3 held-out CM,"[[5376, 258, 2560, 170], [2, 9, 109, 1], [52, 2, 643, 0], [0, 0, 5, 0]]","[[5376, 258, 2560, 170], [2, 9, 109, 1], [52, 2, 643, 0], [0, 0, 5, 0]]",True,baseline/seed1/fold3/metrics.json
+per-run,baseline s1 f4 held-out macroF1 (metrics.json),0.50960799339246,0.50960799339246,True,baseline/seed1/fold4/metrics.json
+per-run,baseline s1 f4 held-out CM,"[[8812, 0, 1, 0], [42, 5, 54, 0], [1, 1, 529, 0], [10, 0, 1, 0]]","[[8812, 0, 1, 0], [42, 5, 54, 0], [1, 1, 529, 0], [10, 0, 1, 0]]",True,baseline/seed1/fold4/metrics.json
+per-run,baseline s2 f0 held-out macroF1 (metrics.json),0.6842756473227506,0.6842756473227506,True,baseline/seed2/fold0/metrics.json
+per-run,baseline s2 f0 held-out CM,"[[9577, 10, 14, 0], [17, 82, 0, 0], [2, 1, 990, 0], [185, 3, 184, 0]]","[[9577, 10, 14, 0], [17, 82, 0, 0], [2, 1, 990, 0], [185, 3, 184, 0]]",True,baseline/seed2/fold0/metrics.json
+per-run,baseline s2 f1 held-out macroF1 (metrics.json),0.6164336375944043,0.6164336375944043,True,baseline/seed2/fold1/metrics.json
+per-run,baseline s2 f1 held-out CM,"[[8463, 0, 407, 48], [153, 231, 0, 0], [19, 0, 646, 3], [1, 0, 1, 0]]","[[8463, 0, 407, 48], [153, 231, 0, 0], [19, 0, 646, 3], [1, 0, 1, 0]]",True,baseline/seed2/fold1/metrics.json
+per-run,baseline s2 f2 held-out macroF1 (metrics.json),0.4724905361730466,0.4724905361730466,True,baseline/seed2/fold2/metrics.json
+per-run,baseline s2 f2 held-out CM,"[[7741, 87, 17, 666], [35, 17, 54, 5], [35, 64, 515, 87], [8, 0, 5, 9]]","[[7741, 87, 17, 666], [35, 17, 54, 5], [35, 64, 515, 87], [8, 0, 5, 9]]",True,baseline/seed2/fold2/metrics.json
+per-run,baseline s2 f3 held-out macroF1 (metrics.json),0.2651167892390078,0.2651167892390078,True,baseline/seed2/fold3/metrics.json
+per-run,baseline s2 f3 held-out CM,"[[4789, 932, 2341, 302], [2, 8, 108, 3], [88, 1, 605, 3], [0, 0, 5, 0]]","[[4789, 932, 2341, 302], [2, 8, 108, 3], [88, 1, 605, 3], [0, 0, 5, 0]]",True,baseline/seed2/fold3/metrics.json
+per-run,baseline s2 f4 held-out macroF1 (metrics.json),0.47334304966029717,0.47334304966029717,True,baseline/seed2/fold4/metrics.json
+per-run,baseline s2 f4 held-out CM,"[[8095, 2, 140, 576], [14, 6, 81, 0], [0, 0, 531, 0], [10, 0, 1, 0]]","[[8095, 2, 140, 576], [14, 6, 81, 0], [0, 0, 531, 0], [10, 0, 1, 0]]",True,baseline/seed2/fold4/metrics.json
+per-run,baseline s3 f0 held-out macroF1 (metrics.json),0.6344639805327462,0.6344639805327462,True,baseline/seed3/fold0/metrics.json
+per-run,baseline s3 f0 held-out CM,"[[9442, 11, 17, 131], [37, 50, 7, 5], [18, 0, 975, 0], [160, 1, 199, 12]]","[[9442, 11, 17, 131], [37, 50, 7, 5], [18, 0, 975, 0], [160, 1, 199, 12]]",True,baseline/seed3/fold0/metrics.json
+per-run,baseline s3 f1 held-out macroF1 (metrics.json),0.6435019583367627,0.6435019583367627,True,baseline/seed3/fold1/metrics.json
+per-run,baseline s3 f1 held-out CM,"[[8607, 16, 290, 5], [99, 285, 0, 0], [52, 6, 608, 2], [1, 1, 0, 0]]","[[8607, 16, 290, 5], [99, 285, 0, 0], [52, 6, 608, 2], [1, 1, 0, 0]]",True,baseline/seed3/fold1/metrics.json
+per-run,baseline s3 f2 held-out macroF1 (metrics.json),0.4876088078779617,0.4876088078779617,True,baseline/seed3/fold2/metrics.json
+per-run,baseline s3 f2 held-out CM,"[[7521, 953, 5, 32], [44, 65, 2, 0], [32, 129, 468, 72], [12, 0, 2, 8]]","[[7521, 953, 5, 32], [44, 65, 2, 0], [32, 129, 468, 72], [12, 0, 2, 8]]",True,baseline/seed3/fold2/metrics.json
+per-run,baseline s3 f3 held-out macroF1 (metrics.json),0.2631453044761045,0.2631453044761045,True,baseline/seed3/fold3/metrics.json
+per-run,baseline s3 f3 held-out CM,"[[4413, 1087, 2426, 438], [1, 10, 109, 1], [17, 0, 678, 2], [0, 0, 5, 0]]","[[4413, 1087, 2426, 438], [1, 10, 109, 1], [17, 0, 678, 2], [0, 0, 5, 0]]",True,baseline/seed3/fold3/metrics.json
+per-run,baseline s3 f4 held-out macroF1 (metrics.json),0.6477120170958913,0.6477120170958913,True,baseline/seed3/fold4/metrics.json
+per-run,baseline s3 f4 held-out CM,"[[8811, 2, 0, 0], [44, 45, 12, 0], [2, 0, 529, 0], [10, 0, 1, 0]]","[[8811, 2, 0, 0], [44, 45, 12, 0], [2, 0, 529, 0], [10, 0, 1, 0]]",True,baseline/seed3/fold4/metrics.json
+per-run,baseline s4 f0 held-out macroF1 (metrics.json),0.6465371243807263,0.6465371243807263,True,baseline/seed4/fold0/metrics.json
+per-run,baseline s4 f0 held-out CM,"[[9233, 15, 9, 344], [28, 68, 3, 0], [30, 1, 962, 0], [157, 5, 207, 3]]","[[9233, 15, 9, 344], [28, 68, 3, 0], [30, 1, 962, 0], [157, 5, 207, 3]]",True,baseline/seed4/fold0/metrics.json
+per-run,baseline s4 f1 held-out macroF1 (metrics.json),0.6678019820697428,0.6678019820697428,True,baseline/seed4/fold1/metrics.json
+per-run,baseline s4 f1 held-out CM,"[[8771, 24, 113, 10], [88, 291, 0, 5], [64, 7, 595, 2], [1, 1, 0, 0]]","[[8771, 24, 113, 10], [88, 291, 0, 5], [64, 7, 595, 2], [1, 1, 0, 0]]",True,baseline/seed4/fold1/metrics.json
+per-run,baseline s4 f2 held-out macroF1 (metrics.json),0.4201072441972151,0.4201072441972151,True,baseline/seed4/fold2/metrics.json
+per-run,baseline s4 f2 held-out CM,"[[6893, 260, 1290, 68], [37, 58, 16, 0], [20, 87, 565, 29], [9, 0, 5, 8]]","[[6893, 260, 1290, 68], [37, 58, 16, 0], [20, 87, 565, 29], [9, 0, 5, 8]]",True,baseline/seed4/fold2/metrics.json
+per-run,baseline s4 f3 held-out macroF1 (metrics.json),0.26847063591611764,0.26847063591611764,True,baseline/seed4/fold3/metrics.json
+per-run,baseline s4 f3 held-out CM,"[[4945, 457, 2780, 182], [1, 8, 111, 1], [37, 0, 648, 12], [0, 0, 5, 0]]","[[4945, 457, 2780, 182], [1, 8, 111, 1], [37, 0, 648, 12], [0, 0, 5, 0]]",True,baseline/seed4/fold3/metrics.json
+per-run,baseline s4 f4 held-out macroF1 (metrics.json),0.5383932251895848,0.5383932251895848,True,baseline/seed4/fold4/metrics.json
+per-run,baseline s4 f4 held-out CM,"[[8731, 0, 1, 81], [29, 12, 56, 4], [0, 0, 530, 1], [11, 0, 0, 0]]","[[8731, 0, 1, 81], [29, 12, 56, 4], [0, 0, 530, 1], [11, 0, 0, 0]]",True,baseline/seed4/fold4/metrics.json
+per-run,patnorm s0 f0 held-out macroF1 (metrics.json),0.561017043484484,0.561017043484484,True,patnorm/seed0/fold0/metrics.json
+per-run,patnorm s0 f0 held-out CM,"[[9483, 70, 16, 32], [62, 31, 2, 4], [4, 0, 989, 0], [176, 0, 186, 10]]","[[9483, 70, 16, 32], [62, 31, 2, 4], [4, 0, 989, 0], [176, 0, 186, 10]]",True,patnorm/seed0/fold0/metrics.json
+per-run,patnorm s0 f1 held-out macroF1 (metrics.json),0.6985808344503224,0.6985808344503224,True,patnorm/seed0/fold1/metrics.json
+per-run,patnorm s0 f1 held-out CM,"[[8606, 17, 289, 6], [76, 308, 0, 0], [58, 4, 604, 2], [1, 0, 0, 1]]","[[8606, 17, 289, 6], [76, 308, 0, 0], [58, 4, 604, 2], [1, 0, 0, 1]]",True,patnorm/seed0/fold1/metrics.json
+per-run,patnorm s0 f2 held-out macroF1 (metrics.json),0.5052380580675987,0.5052380580675987,True,patnorm/seed0/fold2/metrics.json
+per-run,patnorm s0 f2 held-out CM,"[[7949, 2, 12, 548], [42, 14, 48, 7], [40, 44, 606, 11], [13, 0, 5, 4]]","[[7949, 2, 12, 548], [42, 14, 48, 7], [40, 44, 606, 11], [13, 0, 5, 4]]",True,patnorm/seed0/fold2/metrics.json
+per-run,patnorm s0 f3 held-out macroF1 (metrics.json),0.2888269956563894,0.2888269956563894,True,patnorm/seed0/fold3/metrics.json
+per-run,patnorm s0 f3 held-out CM,"[[4372, 1395, 1703, 894], [0, 29, 92, 0], [8, 11, 678, 0], [0, 1, 2, 2]]","[[4372, 1395, 1703, 894], [0, 29, 92, 0], [8, 11, 678, 0], [0, 1, 2, 2]]",True,patnorm/seed0/fold3/metrics.json
+per-run,patnorm s0 f4 held-out macroF1 (metrics.json),0.4971687581144332,0.4971687581144332,True,patnorm/seed0/fold4/metrics.json
+per-run,patnorm s0 f4 held-out CM,"[[8447, 3, 2, 361], [11, 5, 84, 1], [1, 0, 525, 5], [11, 0, 0, 0]]","[[8447, 3, 2, 361], [11, 5, 84, 1], [1, 0, 525, 5], [11, 0, 0, 0]]",True,patnorm/seed0/fold4/metrics.json
+per-run,patnorm s1 f0 held-out macroF1 (metrics.json),0.6461940225884367,0.6461940225884367,True,patnorm/seed1/fold0/metrics.json
+per-run,patnorm s1 f0 held-out CM,"[[9529, 26, 46, 0], [9, 67, 23, 0], [21, 0, 972, 0], [259, 0, 113, 0]]","[[9529, 26, 46, 0], [9, 67, 23, 0], [21, 0, 972, 0], [259, 0, 113, 0]]",True,patnorm/seed1/fold0/metrics.json
+per-run,patnorm s1 f1 held-out macroF1 (metrics.json),0.5002879828977275,0.5002879828977275,True,patnorm/seed1/fold1/metrics.json
+per-run,patnorm s1 f1 held-out CM,"[[7826, 7, 1058, 27], [241, 143, 0, 0], [11, 3, 651, 3], [2, 0, 0, 0]]","[[7826, 7, 1058, 27], [241, 143, 0, 0], [11, 3, 651, 3], [2, 0, 0, 0]]",True,patnorm/seed1/fold1/metrics.json
+per-run,patnorm s1 f2 held-out macroF1 (metrics.json),0.48869086413665586,0.48869086413665586,True,patnorm/seed1/fold2/metrics.json
+per-run,patnorm s1 f2 held-out CM,"[[8179, 181, 59, 92], [43, 60, 8, 0], [78, 175, 400, 48], [13, 1, 2, 6]]","[[8179, 181, 59, 92], [43, 60, 8, 0], [78, 175, 400, 48], [13, 1, 2, 6]]",True,patnorm/seed1/fold2/metrics.json
+per-run,patnorm s1 f3 held-out macroF1 (metrics.json),0.26859825318551545,0.26859825318551545,True,patnorm/seed1/fold3/metrics.json
+per-run,patnorm s1 f3 held-out CM,"[[4755, 439, 2721, 449], [0, 7, 114, 0], [8, 1, 687, 1], [0, 0, 5, 0]]","[[4755, 439, 2721, 449], [0, 7, 114, 0], [8, 1, 687, 1], [0, 0, 5, 0]]",True,patnorm/seed1/fold3/metrics.json
+per-run,patnorm s1 f4 held-out macroF1 (metrics.json),0.6140162630993473,0.6140162630993473,True,patnorm/seed1/fold4/metrics.json
+per-run,patnorm s1 f4 held-out CM,"[[8725, 2, 15, 71], [37, 35, 27, 2], [0, 1, 530, 0], [10, 0, 1, 0]]","[[8725, 2, 15, 71], [37, 35, 27, 2], [0, 1, 530, 0], [10, 0, 1, 0]]",True,patnorm/seed1/fold4/metrics.json
+per-run,patnorm s2 f0 held-out macroF1 (metrics.json),0.7386774725646301,0.7386774725646301,True,patnorm/seed2/fold0/metrics.json
+per-run,patnorm s2 f0 held-out CM,"[[9566, 14, 8, 13], [28, 67, 1, 3], [9, 0, 984, 0], [171, 0, 134, 67]]","[[9566, 14, 8, 13], [28, 67, 1, 3], [9, 0, 984, 0], [171, 0, 134, 67]]",True,patnorm/seed2/fold0/metrics.json
+per-run,patnorm s2 f1 held-out macroF1 (metrics.json),0.581426860395884,0.581426860395884,True,patnorm/seed2/fold1/metrics.json
+per-run,patnorm s2 f1 held-out CM,"[[8625, 0, 229, 64], [238, 146, 0, 0], [55, 1, 609, 3], [2, 0, 0, 0]]","[[8625, 0, 229, 64], [238, 146, 0, 0], [55, 1, 609, 3], [2, 0, 0, 0]]",True,patnorm/seed2/fold1/metrics.json
+per-run,patnorm s2 f2 held-out macroF1 (metrics.json),0.4324352552951303,0.4324352552951303,True,patnorm/seed2/fold2/metrics.json
+per-run,patnorm s2 f2 held-out CM,"[[5280, 448, 40, 2743], [11, 47, 19, 34], [20, 57, 529, 95], [6, 1, 5, 10]]","[[5280, 448, 40, 2743], [11, 47, 19, 34], [20, 57, 529, 95], [6, 1, 5, 10]]",True,patnorm/seed2/fold2/metrics.json
+per-run,patnorm s2 f3 held-out macroF1 (metrics.json),0.29281153607682164,0.29281153607682164,True,patnorm/seed2/fold3/metrics.json
+per-run,patnorm s2 f3 held-out CM,"[[5050, 367, 1924, 1023], [1, 13, 106, 1], [36, 5, 614, 42], [0, 1, 3, 1]]","[[5050, 367, 1924, 1023], [1, 13, 106, 1], [36, 5, 614, 42], [0, 1, 3, 1]]",True,patnorm/seed2/fold3/metrics.json
+per-run,patnorm s2 f4 held-out macroF1 (metrics.json),0.6539275921790233,0.6539275921790233,True,patnorm/seed2/fold4/metrics.json
+per-run,patnorm s2 f4 held-out CM,"[[8809, 2, 2, 0], [14, 50, 37, 0], [0, 0, 531, 0], [10, 0, 1, 0]]","[[8809, 2, 2, 0], [14, 50, 37, 0], [0, 0, 531, 0], [10, 0, 1, 0]]",True,patnorm/seed2/fold4/metrics.json
+per-run,patnorm s3 f0 held-out macroF1 (metrics.json),0.6540398532464307,0.6540398532464307,True,patnorm/seed3/fold0/metrics.json
+per-run,patnorm s3 f0 held-out CM,"[[9582, 2, 10, 7], [44, 46, 9, 0], [23, 0, 968, 2], [175, 1, 174, 22]]","[[9582, 2, 10, 7], [44, 46, 9, 0], [23, 0, 968, 2], [175, 1, 174, 22]]",True,patnorm/seed3/fold0/metrics.json
+per-run,patnorm s3 f1 held-out macroF1 (metrics.json),0.6842495836807531,0.6842495836807531,True,patnorm/seed3/fold1/metrics.json
+per-run,patnorm s3 f1 held-out CM,"[[8753, 17, 81, 67], [24, 360, 0, 0], [69, 13, 522, 64], [2, 0, 0, 0]]","[[8753, 17, 81, 67], [24, 360, 0, 0], [69, 13, 522, 64], [2, 0, 0, 0]]",True,patnorm/seed3/fold1/metrics.json
+per-run,patnorm s3 f2 held-out macroF1 (metrics.json),0.5537861017794762,0.5537861017794762,True,patnorm/seed3/fold2/metrics.json
+per-run,patnorm s3 f2 held-out CM,"[[8195, 280, 18, 18], [38, 64, 6, 3], [33, 107, 545, 16], [12, 0, 5, 5]]","[[8195, 280, 18, 18], [38, 64, 6, 3], [33, 107, 545, 16], [12, 0, 5, 5]]",True,patnorm/seed3/fold2/metrics.json
+per-run,patnorm s3 f3 held-out macroF1 (metrics.json),0.24731700152555902,0.24731700152555902,True,patnorm/seed3/fold3/metrics.json
+per-run,patnorm s3 f3 held-out CM,"[[4122, 92, 3162, 988], [0, 4, 117, 0], [14, 0, 683, 0], [0, 0, 5, 0]]","[[4122, 92, 3162, 988], [0, 4, 117, 0], [14, 0, 683, 0], [0, 0, 5, 0]]",True,patnorm/seed3/fold3/metrics.json
+per-run,patnorm s3 f4 held-out macroF1 (metrics.json),0.5934908806648806,0.5934908806648806,True,patnorm/seed3/fold4/metrics.json
+per-run,patnorm s3 f4 held-out CM,"[[8786, 2, 1, 24], [53, 26, 22, 0], [1, 0, 529, 1], [10, 0, 1, 0]]","[[8786, 2, 1, 24], [53, 26, 22, 0], [1, 0, 529, 1], [10, 0, 1, 0]]",True,patnorm/seed3/fold4/metrics.json
+per-run,patnorm s4 f0 held-out macroF1 (metrics.json),0.6473222718330706,0.6473222718330706,True,patnorm/seed4/fold0/metrics.json
+per-run,patnorm s4 f0 held-out CM,"[[9573, 15, 12, 1], [34, 61, 4, 0], [21, 0, 971, 1], [221, 1, 150, 0]]","[[9573, 15, 12, 1], [34, 61, 4, 0], [21, 0, 971, 1], [221, 1, 150, 0]]",True,patnorm/seed4/fold0/metrics.json
+per-run,patnorm s4 f1 held-out macroF1 (metrics.json),0.7003534761492598,0.7003534761492598,True,patnorm/seed4/fold1/metrics.json
+per-run,patnorm s4 f1 held-out CM,"[[8731, 30, 150, 7], [19, 365, 0, 0], [25, 1, 641, 1], [2, 0, 0, 0]]","[[8731, 30, 150, 7], [19, 365, 0, 0], [25, 1, 641, 1], [2, 0, 0, 0]]",True,patnorm/seed4/fold1/metrics.json
+per-run,patnorm s4 f2 held-out macroF1 (metrics.json),0.4906413504274291,0.4906413504274291,True,patnorm/seed4/fold2/metrics.json
+per-run,patnorm s4 f2 held-out CM,"[[8243, 45, 42, 181], [36, 64, 4, 7], [193, 162, 332, 14], [15, 1, 1, 5]]","[[8243, 45, 42, 181], [36, 64, 4, 7], [193, 162, 332, 14], [15, 1, 1, 5]]",True,patnorm/seed4/fold2/metrics.json
+per-run,patnorm s4 f3 held-out macroF1 (metrics.json),0.23661632695808454,0.23661632695808454,True,patnorm/seed4/fold3/metrics.json
+per-run,patnorm s4 f3 held-out CM,"[[3686, 620, 2876, 1182], [0, 7, 114, 0], [6, 1, 689, 1], [0, 0, 4, 1]]","[[3686, 620, 2876, 1182], [0, 7, 114, 0], [6, 1, 689, 1], [0, 0, 4, 1]]",True,patnorm/seed4/fold3/metrics.json
+per-run,patnorm s4 f4 held-out macroF1 (metrics.json),0.4849234294630578,0.4849234294630578,True,patnorm/seed4/fold4/metrics.json
+per-run,patnorm s4 f4 held-out CM,"[[8557, 3, 120, 133], [25, 6, 69, 1], [0, 0, 530, 1], [10, 0, 1, 0]]","[[8557, 3, 120, 133], [25, 6, 69, 1], [0, 0, 530, 1], [10, 0, 1, 0]]",True,patnorm/seed4/fold4/metrics.json
+cv_runs.csv,baseline s0 f0 macro_f1,0.8128112577388206,0.8128112577388206,True,cv_runs.csv
+cv_runs.csv,baseline s0 f1 macro_f1,0.6605606274044624,0.6605606274044624,True,cv_runs.csv
+cv_runs.csv,baseline s0 f2 macro_f1,0.46594736797661984,0.46594736797661984,True,cv_runs.csv
+cv_runs.csv,baseline s0 f3 macro_f1,0.30752603783794463,0.30752603783794463,True,cv_runs.csv
+cv_runs.csv,baseline s0 f4 macro_f1,0.5058108479575933,0.5058108479575933,True,cv_runs.csv
+cv_runs.csv,baseline s1 f0 macro_f1,0.5933344168328211,0.5933344168328211,True,cv_runs.csv
+cv_runs.csv,baseline s1 f1 macro_f1,0.44552618485166784,0.44552618485166784,True,cv_runs.csv
+cv_runs.csv,baseline s1 f2 macro_f1,0.5268046850868658,0.5268046850868658,True,cv_runs.csv
+cv_runs.csv,baseline s1 f3 macro_f1,0.2865004638214671,0.2865004638214671,True,cv_runs.csv
+cv_runs.csv,baseline s1 f4 macro_f1,0.50960799339246,0.50960799339246,True,cv_runs.csv
+cv_runs.csv,baseline s2 f0 macro_f1,0.6842756473227506,0.6842756473227506,True,cv_runs.csv
+cv_runs.csv,baseline s2 f1 macro_f1,0.6164336375944043,0.6164336375944043,True,cv_runs.csv
+cv_runs.csv,baseline s2 f2 macro_f1,0.4724905361730466,0.4724905361730466,True,cv_runs.csv
+cv_runs.csv,baseline s2 f3 macro_f1,0.2651167892390078,0.2651167892390078,True,cv_runs.csv
+cv_runs.csv,baseline s2 f4 macro_f1,0.47334304966029717,0.47334304966029717,True,cv_runs.csv
+cv_runs.csv,baseline s3 f0 macro_f1,0.6344639805327462,0.6344639805327462,True,cv_runs.csv
+cv_runs.csv,baseline s3 f1 macro_f1,0.6435019583367627,0.6435019583367627,True,cv_runs.csv
+cv_runs.csv,baseline s3 f2 macro_f1,0.4876088078779617,0.4876088078779617,True,cv_runs.csv
+cv_runs.csv,baseline s3 f3 macro_f1,0.2631453044761045,0.2631453044761045,True,cv_runs.csv
+cv_runs.csv,baseline s3 f4 macro_f1,0.6477120170958913,0.6477120170958913,True,cv_runs.csv
+cv_runs.csv,baseline s4 f0 macro_f1,0.6465371243807263,0.6465371243807263,True,cv_runs.csv
+cv_runs.csv,baseline s4 f1 macro_f1,0.6678019820697428,0.6678019820697428,True,cv_runs.csv
+cv_runs.csv,baseline s4 f2 macro_f1,0.4201072441972151,0.4201072441972151,True,cv_runs.csv
+cv_runs.csv,baseline s4 f3 macro_f1,0.26847063591611764,0.26847063591611764,True,cv_runs.csv
+cv_runs.csv,baseline s4 f4 macro_f1,0.5383932251895848,0.5383932251895848,True,cv_runs.csv
+cv_runs.csv,patnorm s0 f0 macro_f1,0.561017043484484,0.561017043484484,True,cv_runs.csv
+cv_runs.csv,patnorm s0 f1 macro_f1,0.6985808344503224,0.6985808344503224,True,cv_runs.csv
+cv_runs.csv,patnorm s0 f2 macro_f1,0.5052380580675987,0.5052380580675987,True,cv_runs.csv
+cv_runs.csv,patnorm s0 f3 macro_f1,0.2888269956563894,0.2888269956563894,True,cv_runs.csv
+cv_runs.csv,patnorm s0 f4 macro_f1,0.4971687581144332,0.4971687581144332,True,cv_runs.csv
+cv_runs.csv,patnorm s1 f0 macro_f1,0.6461940225884367,0.6461940225884367,True,cv_runs.csv
+cv_runs.csv,patnorm s1 f1 macro_f1,0.5002879828977275,0.5002879828977275,True,cv_runs.csv
+cv_runs.csv,patnorm s1 f2 macro_f1,0.48869086413665586,0.48869086413665586,True,cv_runs.csv
+cv_runs.csv,patnorm s1 f3 macro_f1,0.26859825318551545,0.26859825318551545,True,cv_runs.csv
+cv_runs.csv,patnorm s1 f4 macro_f1,0.6140162630993473,0.6140162630993473,True,cv_runs.csv
+cv_runs.csv,patnorm s2 f0 macro_f1,0.7386774725646301,0.7386774725646301,True,cv_runs.csv
+cv_runs.csv,patnorm s2 f1 macro_f1,0.581426860395884,0.581426860395884,True,cv_runs.csv
+cv_runs.csv,patnorm s2 f2 macro_f1,0.4324352552951303,0.4324352552951303,True,cv_runs.csv
+cv_runs.csv,patnorm s2 f3 macro_f1,0.29281153607682164,0.29281153607682164,True,cv_runs.csv
+cv_runs.csv,patnorm s2 f4 macro_f1,0.6539275921790233,0.6539275921790233,True,cv_runs.csv
+cv_runs.csv,patnorm s3 f0 macro_f1,0.6540398532464307,0.6540398532464307,True,cv_runs.csv
+cv_runs.csv,patnorm s3 f1 macro_f1,0.6842495836807531,0.6842495836807531,True,cv_runs.csv
+cv_runs.csv,patnorm s3 f2 macro_f1,0.5537861017794762,0.5537861017794762,True,cv_runs.csv
+cv_runs.csv,patnorm s3 f3 macro_f1,0.24731700152555902,0.24731700152555902,True,cv_runs.csv
+cv_runs.csv,patnorm s3 f4 macro_f1,0.5934908806648806,0.5934908806648806,True,cv_runs.csv
+cv_runs.csv,patnorm s4 f0 macro_f1,0.6473222718330706,0.6473222718330706,True,cv_runs.csv
+cv_runs.csv,patnorm s4 f1 macro_f1,0.7003534761492598,0.7003534761492598,True,cv_runs.csv
+cv_runs.csv,patnorm s4 f2 macro_f1,0.4906413504274291,0.4906413504274291,True,cv_runs.csv
+cv_runs.csv,patnorm s4 f3 macro_f1,0.23661632695808454,0.23661632695808454,True,cv_runs.csv
+cv_runs.csv,patnorm s4 f4 macro_f1,0.4849234294630578,0.4849234294630578,True,cv_runs.csv
+cv_pooled_per_seed.csv,baseline s0 macro_f1,0.548540215578131,0.548540215578131,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 accuracy,0.8921162672106069,0.8921162672106069,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 N_se,0.9023005406383604,0.9023005406383604,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 N_ppv,0.988525687095735,0.988525687095735,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 N_f1,0.9434471013978571,0.9434471013978571,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 S_se,0.40441176470588236,0.40441176470588236,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 S_ppv,0.12406015037593984,0.12406015037593984,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 S_f1,0.189873417721519,0.189873417721519,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 V_se,0.9311977715877438,0.9311977715877438,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 V_ppv,0.6320665532236718,0.6320665532236718,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 V_f1,0.7530127266584075,0.7530127266584075,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 F_se,0.42475728155339804,0.42475728155339804,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 F_ppv,0.2413793103448276,0.2413793103448276,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s0 F_f1,0.30782761653474056,0.30782761653474056,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 macro_f1,0.44588443244806997,0.44588443244806997,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 accuracy,0.8849158592554819,0.8849158592554819,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 N_se,0.9015314316737169,0.9015314316737169,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 N_ppv,0.9814080622522101,0.9814080622522101,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 N_f1,0.9397755140539521,0.9397755140539521,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 S_se,0.07720588235294118,0.07720588235294118,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 S_ppv,0.1693548387096774,0.1693548387096774,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 S_f1,0.10606060606060606,0.10606060606060606,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 V_se,0.9462395543175487,0.9462395543175487,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 V_ppv,0.5020691693762932,0.5020691693762932,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 V_f1,0.6560448049439939,0.6560448049439939,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 F_se,0.16747572815533981,0.16747572815533981,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 F_ppv,0.0539906103286385,0.0539906103286385,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s1 F_f1,0.08165680473372781,0.08165680473372781,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 macro_f1,0.4705019697454475,0.4705019697454475,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 accuracy,0.8629270780214177,0.8629270780214177,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 N_se,0.8746352387630918,0.8746352387630918,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 N_ppv,0.9854972727736148,0.9854972727736148,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 N_f1,0.9267626226914826,0.9267626226914826,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 S_se,0.4215686274509804,0.4215686274509804,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 S_ppv,0.23822714681440443,0.23822714681440443,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 S_f1,0.30442477876106194,0.30442477876106194,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 V_se,0.9155988857938718,0.9155988857938718,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 V_ppv,0.4946576373212942,0.4946576373212942,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 V_f1,0.6423058133854421,0.6423058133854421,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 F_se,0.021844660194174758,0.021844660194174758,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 F_ppv,0.005287896592244419,0.005287896592244419,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s2 F_f1,0.008514664143803218,0.008514664143803218,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 macro_f1,0.47073857338948377,0.47073857338948377,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 accuracy,0.8674553799082101,0.8674553799082101,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 N_se,0.8775533286583572,0.8775533286583572,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 N_ppv,0.9865473132772169,0.9865473132772169,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 N_f1,0.928863881240273,0.928863881240273,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 S_se,0.5575980392156863,0.5575980392156863,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 S_ppv,0.17098835024426906,0.17098835024426906,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 S_f1,0.2617198734541271,0.2617198734541271,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 V_se,0.9075208913649025,0.9075208913649025,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 V_ppv,0.5144481288488868,0.5144481288488868,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 V_f1,0.6566562531492492,0.6566562531492492,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 F_se,0.04854368932038835,0.04854368932038835,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 F_ppv,0.02824858757062147,0.02824858757062147,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s3 F_f1,0.03571428571428571,0.03571428571428571,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 macro_f1,0.4834937141286574,0.4834937141286574,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 accuracy,0.8632534421213667,0.8632534421213667,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 N_se,0.8725541203881738,0.8725541203881738,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 N_ppv,0.986900345401049,0.986900345401049,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 N_f1,0.926211400854824,0.926211400854824,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 S_se,0.5355392156862745,0.5355392156862745,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 S_ppv,0.3377125193199382,0.3377125193199382,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 S_f1,0.414218009478673,0.414218009478673,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 V_se,0.9192200557103064,0.9192200557103064,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 V_ppv,0.41793313069908816,0.41793313069908816,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 V_f1,0.5746125718265714,0.5746125718265714,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 F_se,0.02669902912621359,0.02669902912621359,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 F_ppv,0.014666666666666666,0.014666666666666666,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,baseline s4 F_f1,0.0189328743545611,0.0189328743545611,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 macro_f1,0.48687377939150894,0.48687377939150894,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 accuracy,0.8702294747577767,0.8702294747577767,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 N_se,0.878978442328138,0.878978442328138,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 N_ppv,0.9872205284552845,0.9872205284552845,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 N_f1,0.9299603910634581,0.9299603910634581,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 S_se,0.4742647058823529,0.4742647058823529,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 S_ppv,0.20010341261633918,0.20010341261633918,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 S_f1,0.28145454545454546,0.28145454545454546,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 V_se,0.9476323119777159,0.9476323119777159,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 V_ppv,0.582235153174739,0.582235153174739,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 V_f1,0.7212975723523799,0.7212975723523799,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 F_se,0.0412621359223301,0.0412621359223301,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 F_ppv,0.009004237288135594,0.009004237288135594,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s0 F_f1,0.014782608695652174,0.014782608695652174,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 macro_f1,0.4614649742964697,0.4614649742964697,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 accuracy,0.8683732789393167,0.8683732789393167,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 N_se,0.8825299160766394,0.8825299160766394,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 N_ppv,0.9815830523826297,0.9815830523826297,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 N_f1,0.9294247972079616,0.9294247972079616,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 S_se,0.38235294117647056,0.38235294117647056,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 S_ppv,0.27177700348432055,0.27177700348432055,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 S_f1,0.31771894093686354,0.31771894093686354,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 V_se,0.9025069637883009,0.9025069637883009,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 V_ppv,0.43595263724434874,0.43595263724434874,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 V_f1,0.587915078933043,0.587915078933043,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 F_se,0.014563106796116505,0.014563106796116505,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 F_ppv,0.008583690987124463,0.008583690987124463,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s1 F_f1,0.010801080108010801,0.010801080108010801,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 macro_f1,0.48965366736463783,0.48965366736463783,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 accuracy,0.8362672106068333,0.8362672106068333,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 N_se,0.8444364014748795,0.8444364014748795,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 N_ppv,0.9841554401413092,0.9841554401413092,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 N_f1,0.9089580949134384,0.9089580949134384,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 S_se,0.3958333333333333,0.3958333333333333,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 S_ppv,0.2649712879409352,0.2649712879409352,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 S_f1,0.3174447174447175,0.3174447174447175,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 V_se,0.9100278551532034,0.9100278551532034,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 V_ppv,0.5656163434903048,0.5656163434903048,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 V_f1,0.6976297245355542,0.6976297245355542,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 F_se,0.18932038834951456,0.18932038834951456,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 F_ppv,0.01902903147109051,0.01902903147109051,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s2 F_f1,0.0345821325648415,0.0345821325648415,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 macro_f1,0.5346389510379257,0.5346389510379257,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 accuracy,0.8814278429372769,0.8814278429372769,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 N_se,0.8921211572827833,0.8921211572827833,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 N_ppv,0.9875300480769231,0.9875300480769231,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 N_f1,0.9374041809776215,0.9374041809776215,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 S_se,0.6127450980392157,0.6127450980392157,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 S_ppv,0.4930966469428008,0.4930966469428008,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 S_f1,0.546448087431694,0.546448087431694,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 V_se,0.9044568245125348,0.9044568245125348,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 V_ppv,0.47346165062700496,0.47346165062700496,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 V_f1,0.6215543644716692,0.6215543644716692,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 F_se,0.06553398058252427,0.06553398058252427,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 F_ppv,0.02218570254724733,0.02218570254724733,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s3 F_f1,0.03314917127071823,0.03314917127071823,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 macro_f1,0.5014924402125622,0.5014924402125622,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 accuracy,0.8661295257521673,0.8661295257521673,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 N_se,0.8774628452507521,0.8774628452507521,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 N_ppv,0.9845927354874736,0.9845927354874736,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 N_f1,0.9279460312903689,0.9279460312903689,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 S_se,0.616421568627451,0.616421568627451,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 S_ppv,0.36396526772793053,0.36396526772793053,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 S_f1,0.45768880800727935,0.45768880800727935,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 V_se,0.881058495821727,0.881058495821727,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 V_ppv,0.4713859910581222,0.4713859910581222,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 V_f1,0.6141747572815534,0.6141747572815534,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 F_se,0.014563106796116505,0.014563106796116505,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 F_ppv,0.00390625,0.00390625,True,cv_pooled_per_seed.csv
+cv_pooled_per_seed.csv,patnorm s4 F_f1,0.006160164271047228,0.006160164271047228,True,cv_pooled_per_seed.csv
+cv_summary_seed_variability.csv,baseline macro_f1 mean,0.48383178105795793,0.48383178105795793,True,cv_summary_seed_variability.csv
+cv_summary_seed_variability.csv,baseline macro_f1 SD (ddof=1),0.03865363181674364,0.03865363181674364,True,cv_summary_seed_variability.csv
+cv_summary_seed_variability.csv,baseline accuracy mean,0.8741336053034165,0.8741336053034165,True,cv_summary_seed_variability.csv
+cv_summary_seed_variability.csv,baseline accuracy SD (ddof=1),0.013492553766564564,0.013492553766564564,True,cv_summary_seed_variability.csv
+cv_summary_seed_variability.csv,patnorm macro_f1 mean,0.4948247624606209,0.4948247624606209,True,cv_summary_seed_variability.csv
+cv_summary_seed_variability.csv,patnorm macro_f1 SD (ddof=1),0.026610436680403086,0.026610436680403086,True,cv_summary_seed_variability.csv
+cv_summary_seed_variability.csv,patnorm accuracy mean,0.8644854665986742,0.8644854665986742,True,cv_summary_seed_variability.csv
+cv_summary_seed_variability.csv,patnorm accuracy SD (ddof=1),0.01683839164118699,0.01683839164118699,True,cv_summary_seed_variability.csv
+cv_per_class_metrics.csv,baseline N sensitivity mean,0.8857149320243402,0.8857149320243402,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline N sensitivity sd,0.01489817446405619,0.01489817446405619,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline N positive_predictivity mean,0.9857757361599653,0.9857757361599653,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline N positive_predictivity sd,0.0026728460750743217,0.0026728460750743217,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline N f1 mean,0.9330121040476778,0.9330121040476778,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline N f1 sd,0.0080178896570391,0.0080178896570391,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline S sensitivity mean,0.39926470588235297,0.39926470588235297,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline S sensitivity sd,0.19227976324340837,0.19227976324340837,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline S positive_predictivity mean,0.20806860109284578,0.20806860109284578,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline S positive_predictivity sd,0.08313874488771912,0.08313874488771912,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline S f1 mean,0.2552593370951974,0.2552593370951974,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline S f1 sd,0.11647147559041571,0.11647147559041571,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline V sensitivity mean,0.9239554317548746,0.9239554317548746,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline V sensitivity sd,0.015094563335473541,0.015094563335473541,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline V positive_predictivity mean,0.5122349238938468,0.5122349238938468,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline V positive_predictivity sd,0.07692471877089543,0.07692471877089543,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline V f1 mean,0.6565264339927329,0.6565264339927329,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline V f1 sd,0.06368272991430564,0.06368272991430564,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline F sensitivity mean,0.13786407766990288,0.13786407766990288,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline F sensitivity sd,0.1710123279935138,0.1710123279935138,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline F positive_predictivity mean,0.06871461430059975,0.06871461430059975,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline F positive_predictivity sd,0.0982490738315367,0.0982490738315367,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline F f1 mean,0.09052924909622367,0.09052924909622367,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,baseline F f1 sd,0.12465393494795887,0.12465393494795887,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm N sensitivity mean,0.8751057524826384,0.8751057524826384,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm N sensitivity sd,0.018067961352746294,0.018067961352746294,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm N positive_predictivity mean,0.9850163609087239,0.9850163609087239,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm N positive_predictivity sd,0.002443625802651018,0.002443625802651018,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm N f1 mean,0.9267386990905697,0.9267386990905697,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm N f1 sd,0.010594272769897311,0.010594272769897311,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm S sensitivity mean,0.49632352941176466,0.49632352941176466,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm S sensitivity sd,0.11352498276944496,0.11352498276944496,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm S positive_predictivity mean,0.3187827237424653,0.3187827237424653,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm S positive_predictivity sd,0.1135966475648291,0.1135966475648291,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm S f1 mean,0.38415101985502,0.38415101985502,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm S f1 sd,0.11309029818605607,0.11309029818605607,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm V sensitivity mean,0.9091364902506964,0.9091364902506964,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm V sensitivity sd,0.024170987182558612,0.024170987182558612,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm V positive_predictivity mean,0.5057303551189039,0.5057303551189039,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm V positive_predictivity sd,0.0642826770461718,0.0642826770461718,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm V f1 mean,0.6485142995148399,0.6485142995148399,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm V f1 sd,0.05763687529124503,0.05763687529124503,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm F sensitivity mean,0.06504854368932038,0.06504854368932038,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm F sensitivity sd,0.07264137749120263,0.07264137749120263,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm F positive_predictivity mean,0.012541782458719581,0.012541782458719581,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm F positive_predictivity sd,0.0077110753011407586,0.0077110753011407586,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm F f1 mean,0.019895031382053986,0.019895031382053986,True,cv_per_class_metrics.csv
+cv_per_class_metrics.csv,patnorm F f1 sd,0.013123133728247246,0.013123133728247246,True,cv_per_class_metrics.csv
+cv_confusion_matrices.csv,baseline 5-seed summed CM,"[[195774, 6347, 14422, 4492], [1340, 1629, 1009, 102], [638, 442, 16585, 285], [850, 13, 913, 284]]","[[195774, 6347, 14422, 4492], [1340, 1629, 1009, 102], [638, 442, 16585, 285], [850, 13, 913, 284]]",True,cv_confusion_matrices.csv
+cv_confusion_matrices.csv,patnorm 5-seed summed CM,"[[193429, 4079, 14596, 8931], [1086, 2025, 906, 63], [734, 586, 16319, 311], [1121, 7, 798, 134]]","[[193429, 4079, 14596, 8931], [1086, 2025, 906, 63], [734, 586, 16319, 311], [1121, 7, 798, 134]]",True,cv_confusion_matrices.csv
+cv_fold_level.csv,baseline fold0 held-out macroF1 mean,0.6742844853615729,0.6742844853615729,True,cv_fold_level.csv
+cv_fold_level.csv,baseline fold1 held-out macroF1 mean,0.606764878051408,0.606764878051408,True,cv_fold_level.csv
+cv_fold_level.csv,baseline fold2 held-out macroF1 mean,0.47459172826234186,0.47459172826234186,True,cv_fold_level.csv
+cv_fold_level.csv,baseline fold3 held-out macroF1 mean,0.27815184625812833,0.2781518462581284,True,cv_fold_level.csv
+cv_fold_level.csv,baseline fold4 held-out macroF1 mean,0.5349734266591654,0.5349734266591654,True,cv_fold_level.csv
+cv_fold_level.csv,patnorm fold0 held-out macroF1 mean,0.6494501327434105,0.6494501327434105,True,cv_fold_level.csv
+cv_fold_level.csv,patnorm fold1 held-out macroF1 mean,0.6329797475147894,0.6329797475147892,True,cv_fold_level.csv
+cv_fold_level.csv,patnorm fold2 held-out macroF1 mean,0.49415832594125797,0.49415832594125797,True,cv_fold_level.csv
+cv_fold_level.csv,patnorm fold3 held-out macroF1 mean,0.266834022680474,0.26683402268047407,True,cv_fold_level.csv
+cv_fold_level.csv,patnorm fold4 held-out macroF1 mean,0.5687053847041484,0.5687053847041483,True,cv_fold_level.csv
+estimators,baseline fold-averaged held-out macroF1 (25 runs),,0.5137532729185232,True,cv_runs.csv
+estimators,patnorm fold-averaged held-out macroF1 (25 runs),,0.5224255227168161,True,cv_runs.csv
+bootstrap,replicate 0 delta (row-duplication),0.04078993447958286,0.04078993447958286,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 1 delta (row-duplication),0.028048092157428296,0.028048092157428296,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 2 delta (row-duplication),0.03130245640866538,0.03130245640866538,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 3 delta (row-duplication),0.012667311677963367,0.012667311677963367,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 4 delta (row-duplication),0.007830049034297936,0.007830049034297936,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 5 delta (row-duplication),0.0350637411797786,0.0350637411797786,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 6 delta (row-duplication),0.008908281739883705,0.008908281739883705,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 7 delta (row-duplication),0.01905096751877735,0.01905096751877735,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 8 delta (row-duplication),-0.01707935093976195,-0.01707935093976195,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 9 delta (row-duplication),0.012184539529914117,0.012184539529914117,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 10 delta (row-duplication),0.008935903759788566,0.008935903759788566,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 11 delta (row-duplication),0.01446080382420405,0.01446080382420405,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 12 delta (row-duplication),0.008199412325559364,0.008199412325559364,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 13 delta (row-duplication),0.010277729032745441,0.010277729032745441,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 14 delta (row-duplication),-0.01206054289309615,-0.01206054289309615,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 15 delta (row-duplication),0.006589891892246846,0.006589891892246846,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 16 delta (row-duplication),0.012119586557723817,0.012119586557723817,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 17 delta (row-duplication),0.013531896161536827,0.013531896161536827,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 18 delta (row-duplication),0.007115846181671892,0.007115846181671892,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 19 delta (row-duplication),0.0008031531296882943,0.0008031531296882943,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 20 delta (row-duplication),0.021761944044467317,0.021761944044467317,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 21 delta (row-duplication),0.012026287713480743,0.012026287713480743,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 22 delta (row-duplication),0.01431130193296588,0.01431130193296588,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 23 delta (row-duplication),0.027031702024062697,0.027031702024062697,True,cv_bootstrap_replicates.csv
+bootstrap,replicate 24 delta (row-duplication),0.0301944355430132,0.0301944355430132,True,cv_bootstrap_replicates.csv
+bootstrap,CI lower,-0.01943011683528832,-0.01943011683528832,True,cv_paired_bootstrap.json
+bootstrap,CI upper,0.04060253800116061,0.04060253800116061,True,cv_paired_bootstrap.json
+bootstrap,replicates,2000,2000,True,cv_bootstrap_replicates.csv
+bootstrap,observed mean delta,0.010992981402662949,0.010992981402662949,True,cv_paired_bootstrap.json
+bootstrap,proportion delta>0,0.787,0.787,True,cv_paired_bootstrap.json
+bootstrap,decision verdict (a and b),True,True,True,cv_paired_bootstrap.json
+bootstrap,bootstrap mean - observed (bias),,0.00047011213824829645,True,cv_bootstrap_replicates.csv
+bootstrap,bootstrap SD of delta,,0.015058864795926833,True,cv_bootstrap_replicates.csv

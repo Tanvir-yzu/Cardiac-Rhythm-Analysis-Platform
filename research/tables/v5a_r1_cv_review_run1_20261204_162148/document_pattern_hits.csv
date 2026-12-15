@@ -1,0 +1,9 @@
+file,line,pattern,context
+v5a_r1_cv_methodology.md,7,"N 45,666","ment data therefore comprise 21 DS1 patients (49,025 beats: N 45,666; S 815; V 3,590; F 414).  DS2 had been evaluated once with "
+v5a_r1_cv_methodology.md,7,S 815,"therefore comprise 21 DS1 patients (49,025 beats: N 45,666; S 815; V 3,590; F 414).  DS2 had been evaluated once with the V5a"
+v5a_r1_cv_methodology.md,7,F 414,"se 21 DS1 patients (49,025 beats: N 45,666; S 815; V 3,590; F 414).  DS2 had been evaluated once with the V5a-R1 model before"
+v5a_r1_cv_methodology.md,30,of the 414, concentrated in very few patients. Record 208 contains 372 of the 414 F beats and record 209 contains 383 of the 815 S beats. As 
+v5a_r1_cv_methodology.md,30,of the 815,"contains 372 of the 414 F beats and record 209 contains 383 of the 815 S beats. As a result, the fitting folds of rotations 0 and "
+v5a_r1_cv_methodology.md,100,significan,"d positive predictivity are reported descriptively, without significance tests.  **Limits of inference.** With 21 patients, and wi"
+v5a_r1_cv_results_discussion.md,59,significan,6.6%. The S results are descriptive and were not tested for significance. S sensitivity rose for four of five seeds and S positive
+v5a_r1_cv_results_discussion.md,105,significan,s-level differences are descriptive and were not tested for significance. 3. **Patient heterogeneity dominates.** The gap between 

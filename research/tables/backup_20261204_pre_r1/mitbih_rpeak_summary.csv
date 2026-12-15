@@ -1,0 +1,2 @@
+Total_Records,Successfully_Evaluated,Failed_Records,Tolerance_ms,Total_TP,Total_FP,Total_FN,Micro_Sensitivity_Percent,Micro_PPV_Percent,Micro_F1_Percent,Macro_Sensitivity_Percent,Macro_PPV_Percent,Macro_F1_Percent,Macro_Mean_Timing_Error_ms
+48,48,0,100.0000,106496,54282,2998,97.2620,66.2379,78.8065,96.9526,68.1474,78.7143,3.8518

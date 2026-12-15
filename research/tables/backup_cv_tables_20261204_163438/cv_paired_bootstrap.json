@@ -1,0 +1,29 @@
+{
+  "resamples": 2000,
+  "rng_seed": 20261204,
+  "unit": "patient",
+  "n_patients": 21,
+  "observed_mean_delta_macro_f1": 0.010992981402662949,
+  "seed_sd_of_delta": 0.04531907534804146,
+  "bootstrap_delta_ci95": [
+    -0.01943011683528832,
+    0.04060253800116061
+  ],
+  "bootstrap_delta_median": 0.011256213976534684,
+  "bootstrap_proportion_delta_gt_0": 0.787,
+  "baseline_macro_f1_ci95": [
+    0.3824200579501677,
+    0.5943979677205361
+  ],
+  "patnorm_macro_f1_ci95": [
+    0.38809255829174466,
+    0.606629387736889
+  ],
+  "replicates_without_any_F_beats": 0,
+  "replicates_without_patient_208": 722,
+  "decision_rule": {
+    "a_mean_delta_gt_0": true,
+    "b_ci_lower_gt_0": false,
+    "verdict": "no evidence of improvement on DS1 (pre-registered rule not satisfied)"
+  }
+}

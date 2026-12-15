@@ -1,0 +1,4 @@
+split,N,S,V,F,Q,total_model_classes
+train,36974,773,3135,389,8,41271
+validation,8867,171,653,25,0,9716
+test,44235,1837,3220,388,7,49680

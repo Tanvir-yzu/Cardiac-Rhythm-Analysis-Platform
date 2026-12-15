@@ -31,20 +31,43 @@ sys.path.insert(0, str(BASE_DIR))
 # ============================================================
 
 from ai_engine.classification.cnn import ECG1DCNN
-from ai_engine.training.dataset import create_dataloaders
+from ai_engine.evaluation.metrics import aami_summary, errors_by_record
+from ai_engine.training.dataset import (
+    DATA_FILES,
+    create_dataloaders,
+    load_split_details,
+)
+
+# ============================================================
+# DATA SPLIT
+# ============================================================
+
+# Must match SPLIT_NAME in train_cnn_v4.py.
+# "ds1_ds2": de Chazal inter-patient split, classes N, S, V, F
+# "legacy":  earlier patient split, classes N, S, V, F, Q
+SPLIT_NAME = "ds1_ds2"
+
+SPLIT_CLASSES = {
+    "ds1_ds2": ["N", "S", "V", "F"],
+    "legacy": ["N", "S", "V", "F", "Q"],
+}
+
+DATA_FILE = DATA_FILES[SPLIT_NAME]
+
+FILE_SUFFIX = "" if SPLIT_NAME == "legacy" else f"_{SPLIT_NAME}"
 
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-CLASS_NAMES = ["N", "S", "V", "F", "Q"]
+CLASS_NAMES = SPLIT_CLASSES[SPLIT_NAME]
 NUM_CLASSES = len(CLASS_NAMES)
 
 BATCH_SIZE = 128
 NUM_WORKERS = 0
 
 MODEL_PATH = (
-    BASE_DIR / "model_artifacts" / "cnn_v4_best.pth"
+    BASE_DIR / "model_artifacts" / f"cnn_v4{FILE_SUFFIX}_best.pth"
 )
 
 TABLE_DIR = BASE_DIR / "research" / "tables"
@@ -54,19 +77,31 @@ TABLE_DIR.mkdir(parents=True, exist_ok=True)
 FIGURE_DIR.mkdir(parents=True, exist_ok=True)
 
 REPORT_PATH = (
-    TABLE_DIR / "cnn_v4_classification_report.csv"
+    TABLE_DIR / f"cnn_v4{FILE_SUFFIX}_classification_report.csv"
 )
 
 CONFUSION_PATH = (
-    TABLE_DIR / "cnn_v4_confusion_matrix.csv"
+    TABLE_DIR / f"cnn_v4{FILE_SUFFIX}_confusion_matrix.csv"
 )
 
 FIGURE_PATH = (
-    FIGURE_DIR / "cnn_v4_confusion_matrix.png"
+    FIGURE_DIR / f"cnn_v4{FILE_SUFFIX}_confusion_matrix.png"
 )
 
 SUMMARY_PATH = (
-    TABLE_DIR / "cnn_v4_test_summary.csv"
+    TABLE_DIR / f"cnn_v4{FILE_SUFFIX}_test_summary.csv"
+)
+
+AAMI_REPORT_PATH = (
+    TABLE_DIR / f"cnn_v4{FILE_SUFFIX}_aami_report.csv"
+)
+
+PREDICTIONS_PATH = (
+    TABLE_DIR / f"cnn_v4{FILE_SUFFIX}_test_predictions.csv"
+)
+
+RECORD_ERRORS_PATH = (
+    TABLE_DIR / f"cnn_v4{FILE_SUFFIX}_test_errors_by_record.csv"
 )
 
 DEVICE = torch.device(
@@ -109,6 +144,9 @@ def main():
             "python ai_engine\\training\\train_cnn_v4.py"
         )
 
+    print(f"Data split: {SPLIT_NAME}")
+    print(f"Classes: {', '.join(CLASS_NAMES)}")
+
     # --------------------------------------------------------
     # LOAD TEST DATA
     # --------------------------------------------------------
@@ -118,7 +156,9 @@ def main():
     _, _, test_loader, normalization = (
         create_dataloaders(
             batch_size=BATCH_SIZE,
-            num_workers=NUM_WORKERS
+            num_workers=NUM_WORKERS,
+            data_file=DATA_FILE,
+            class_names=CLASS_NAMES
         )
     )
 
@@ -143,6 +183,15 @@ def main():
         raise ValueError(
             "Checkpoint class order does not match "
             "the evaluation class order."
+        )
+
+    checkpoint_split = checkpoint.get("split_name", "legacy")
+
+    if checkpoint_split != SPLIT_NAME:
+
+        raise ValueError(
+            f"Checkpoint was trained on the '{checkpoint_split}' "
+            f"split, but evaluation uses '{SPLIT_NAME}'."
         )
 
     print(
@@ -237,6 +286,7 @@ def main():
 
     all_targets = []
     all_predictions = []
+    all_probabilities = []
 
     print("\nEvaluating test set...")
 
@@ -259,8 +309,17 @@ def main():
 
             predictions = outputs.argmax(dim=1)
 
+            probabilities = torch.softmax(
+                outputs.float(),
+                dim=1
+            )
+
             all_predictions.extend(
                 predictions.cpu().numpy()
+            )
+
+            all_probabilities.append(
+                probabilities.cpu().numpy()
             )
 
             all_targets.extend(
@@ -275,6 +334,11 @@ def main():
     y_pred = np.asarray(
         all_predictions,
         dtype=np.int64
+    )
+
+    probabilities = np.concatenate(
+        all_probabilities,
+        axis=0
     )
 
     if len(y_true) != len(test_loader.dataset):
@@ -336,6 +400,109 @@ def main():
     print(f"Macro F1:        {macro_f1:.4f}")
 
     print(f"Weighted F1:     {weighted_f1:.4f}")
+
+    # --------------------------------------------------------
+    # AAMI METRICS (Se, +P, FPR; macro F1 without Q)
+    # --------------------------------------------------------
+
+    aami, aami_df = aami_summary(
+        y_true,
+        y_pred,
+        CLASS_NAMES
+    )
+
+    aami_df.to_csv(
+        AAMI_REPORT_PATH,
+        index=False
+    )
+
+    print("\n========== AAMI METRICS ==========")
+
+    print(
+        aami_df[
+            ["class", "aami_name", "support",
+             "Se", "+P", "FPR", "F1"]
+        ].to_string(
+            index=False,
+            float_format=lambda value: f"{value:.4f}"
+        )
+    )
+
+    print(
+        f"\nMacro F1 (N, S, V, F, no Q): "
+        f"{aami['macro_f1_without_q']:.4f}"
+    )
+
+    # --------------------------------------------------------
+    # PER-BEAT TEST PREDICTIONS
+    # --------------------------------------------------------
+
+    predictions_df = None
+
+    if SPLIT_NAME != "legacy":
+
+        details = load_split_details(
+            "test",
+            data_file=DATA_FILE,
+            class_names=CLASS_NAMES
+        )
+
+        if len(details["record"]) != len(y_true):
+
+            raise RuntimeError(
+                "Test beat details do not match the "
+                "test predictions."
+            )
+
+        true_labels = np.asarray(CLASS_NAMES)[y_true]
+
+        if not np.array_equal(
+            true_labels,
+            details["true_label"]
+        ):
+
+            raise RuntimeError(
+                "Test beat order does not match the "
+                "test loader order."
+            )
+
+        predictions_df = pd.DataFrame(details)
+
+        predictions_df["predicted_label"] = (
+            np.asarray(CLASS_NAMES)[y_pred]
+        )
+
+        predictions_df["correct"] = (
+            predictions_df["true_label"]
+            == predictions_df["predicted_label"]
+        )
+
+        for index, class_name in enumerate(CLASS_NAMES):
+
+            predictions_df[f"prob_{class_name}"] = (
+                probabilities[:, index].round(6)
+            )
+
+        predictions_df.to_csv(
+            PREDICTIONS_PATH,
+            index=False
+        )
+
+        record_errors = errors_by_record(
+            predictions_df,
+            CLASS_NAMES
+        )
+
+        record_errors.to_csv(
+            RECORD_ERRORS_PATH,
+            index=False
+        )
+
+        print("\n========== ERRORS BY TEST RECORD (TOP 10) ==========")
+
+        print(
+            record_errors.head(10).to_string(index=False)
+        )
 
     # --------------------------------------------------------
     # CLASSIFICATION REPORT
@@ -415,7 +582,7 @@ def main():
     )
 
     ax.set_title(
-        "CNN Version 4 - Confusion Matrix"
+        f"CNN Version 4 - Confusion Matrix ({SPLIT_NAME})"
     )
 
     fig.colorbar(
@@ -484,6 +651,10 @@ def main():
 
         "model": "CNN_V4",
 
+        "split_name": SPLIT_NAME,
+
+        "classes": " ".join(CLASS_NAMES),
+
         "test_samples": len(y_true),
 
         "accuracy": accuracy,
@@ -515,6 +686,14 @@ def main():
         "focal_loss": False
     }
 
+    # AAMI fields: Se, +P, FPR and F1 for SVEB (S) and VEB (V),
+    # and macro averages over N, S, V, F.
+    for key, value in aami.items():
+
+        if key not in ("samples", "accuracy"):
+
+            summary[key] = value
+
     pd.DataFrame(
         [summary]
     ).to_csv(
@@ -535,6 +714,14 @@ def main():
     print(f"Confusion matrix figure: {FIGURE_PATH}")
 
     print(f"Test summary: {SUMMARY_PATH}")
+
+    print(f"AAMI report: {AAMI_REPORT_PATH}")
+
+    if predictions_df is not None:
+
+        print(f"Per-beat test predictions: {PREDICTIONS_PATH}")
+
+        print(f"Errors by record: {RECORD_ERRORS_PATH}")
 
     print("\nCNN Version 4 evaluation completed.")
 

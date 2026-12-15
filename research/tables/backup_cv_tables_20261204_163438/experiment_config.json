@@ -1,0 +1,48 @@
+{
+  "arms": {
+    "baseline": "log_pre_rr, log_post_rr, log_local_median_rr, pre_rr_ratio, post_rr_ratio",
+    "patnorm": "log(pre/B), log(post/B), log(local_median/B), pre_rr_ratio, post_rr_ratio; B = causal median of paired-average RR over previous 300 s, >= 3 pairs"
+  },
+  "dataset": "V5a-R1 clean, DS1 only (21 patients, record 201 excluded)",
+  "decision_rule": {
+    "bootstrap": {
+      "pairing": "the same resampled patients are used for both arms and all seeds in each replicate",
+      "resamples": 2000,
+      "rng_seed": 20261204,
+      "statistic": "mean over seeds of pooled Macro F1 delta",
+      "unit": "patient (21 DS1 patients), resampled with replacement"
+    },
+    "secondary_descriptive": "S sensitivity and S positive predictivity (no significance testing)",
+    "seed_variability": "reported separately as SD of per-seed delta",
+    "statement": "patnorm is declared better on DS1 only if (a) the mean over seeds of delta = pooled Macro F1(patnorm) - pooled Macro F1(baseline) is > 0 AND (b) the lower bound of the paired patient-level bootstrap 95% percentile CI of the seed-averaged delta is > 0. Otherwise: no evidence of improvement."
+  },
+  "ds2_policy": "protected; not read by any CV script",
+  "experiment": "V5a-R1 DS1 grouped nested CV: baseline vs patnorm RR",
+  "fit_fraction": "about 57-62% of DS1 per rotation (not 80/20 CV)",
+  "folds": 5,
+  "hyperparameters": {
+    "amp": "float16 autocast on CUDA",
+    "batch_size": 128,
+    "early_stopping_patience": 15,
+    "grad_clip": 1.0,
+    "learning_rate": 0.0005,
+    "loss": "cross-entropy, sqrt inverse-frequency class weights (fit folds)",
+    "lr_scheduler": "ReduceLROnPlateau(max, factor=0.5, patience=5, min_lr=1e-06)",
+    "max_epochs": 80,
+    "min_delta": 0.0001,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0005
+  },
+  "model": "V5aFusionModel(num_classes=4, rr_features=5), unchanged",
+  "primary_endpoint": "pooled out-of-fold Macro F1 over DS1 (5 held-out folds concatenated), per seed",
+  "rotation": "held-out k; inner validation (k+1) mod 5; fit = other 3",
+  "rr_preprocessing": "median imputation + z-score fitted on fit folds",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection_metric": "inner-validation Macro F1 (4 classes)"
+}

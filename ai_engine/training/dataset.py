@@ -6,6 +6,8 @@ MIT-BIH Arrhythmia Database
 AAMI 5-class classification
 """
 
+import sys
+
 import numpy as np
 import torch
 
@@ -18,7 +20,14 @@ from torch.utils.data import Dataset, DataLoader
 # =====================================================
 
 BASE_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(BASE_DIR))
 
+from ai_engine.preprocessing.splits import (
+    AAMI_EVAL_CLASSES,
+    split_mask,
+)
+
+# Earlier patient split (CNN V1 to V4 results).
 DATA_FILE = (
     BASE_DIR
     / "data"
@@ -26,7 +35,23 @@ DATA_FILE = (
     / "mitbih_beats.npz"
 )
 
+# De Chazal DS1 / DS2 inter-patient split.
+# Built by ai_engine/preprocessing/build_inter_patient_split.py
+INTER_PATIENT_DATA_FILE = (
+    BASE_DIR
+    / "data"
+    / "processed"
+    / "mitbih_beats_ds1_ds2.npz"
+)
+
+DATA_FILES = {
+    "legacy": DATA_FILE,
+    "ds1_ds2": INTER_PATIENT_DATA_FILE,
+}
+
 CLASS_NAMES = ["N", "S", "V", "F", "Q"]
+
+ALL_AAMI_LABELS = ["N", "S", "V", "F", "Q"]
 
 LABEL_TO_ID = {
     name: index
@@ -85,17 +110,29 @@ class ECGDataset(Dataset):
 # Load and Normalize Dataset
 # =====================================================
 
-def load_ecg_datasets():
+def load_ecg_datasets(
+    data_file=DATA_FILE,
+    class_names=CLASS_NAMES
+):
 
-    if not DATA_FILE.exists():
+    data_file = Path(data_file)
+
+    class_names = list(class_names)
+
+    label_to_id = {
+        name: index
+        for index, name in enumerate(class_names)
+    }
+
+    if not data_file.exists():
 
         raise FileNotFoundError(
-            f"Dataset not found: {DATA_FILE}"
+            f"Dataset not found: {data_file}"
         )
 
-    print("Reading:", DATA_FILE)
+    print("Reading:", data_file)
 
-    with np.load(DATA_FILE) as data:
+    with np.load(data_file) as data:
 
         X = data["X"].astype(np.float32)
 
@@ -113,7 +150,7 @@ def load_ecg_datasets():
             "ECG dataset contains NaN or infinite values."
         )
 
-    unknown_labels = set(y) - set(CLASS_NAMES)
+    unknown_labels = set(y) - set(ALL_AAMI_LABELS)
 
     if unknown_labels:
 
@@ -121,8 +158,10 @@ def load_ecg_datasets():
             f"Unknown AAMI labels: {unknown_labels}"
         )
 
+    # Beats outside class_names (for example Q in the
+    # inter-patient split) are not used.
     y_encoded = np.array(
-        [LABEL_TO_ID[label] for label in y],
+        [label_to_id.get(label, -1) for label in y],
         dtype=np.int64
     )
 
@@ -130,11 +169,17 @@ def load_ecg_datasets():
     # Split masks
     # -------------------------------------------------
 
-    train_mask = split == "train"
+    train_mask = split_mask(
+        split, y, "train", class_names
+    )
 
-    val_mask = split == "validation"
+    val_mask = split_mask(
+        split, y, "validation", class_names
+    )
 
-    test_mask = split == "test"
+    test_mask = split_mask(
+        split, y, "test", class_names
+    )
 
     if not train_mask.any():
         raise ValueError("Training split is empty.")
@@ -207,7 +252,9 @@ def load_ecg_datasets():
 
 def create_dataloaders(
     batch_size=128,
-    num_workers=0
+    num_workers=0,
+    data_file=DATA_FILE,
+    class_names=CLASS_NAMES
 ):
 
     if batch_size <= 0:
@@ -218,7 +265,10 @@ def create_dataloaders(
         val_dataset,
         test_dataset,
         normalization
-    ) = load_ecg_datasets()
+    ) = load_ecg_datasets(
+        data_file=data_file,
+        class_names=class_names
+    )
 
     pin_memory = torch.cuda.is_available()
 
@@ -255,3 +305,58 @@ def create_dataloaders(
         test_loader,
         normalization
     )
+
+
+# =====================================================
+# Beat Details for One Split
+# =====================================================
+
+def load_split_details(
+    split_name,
+    data_file=INTER_PATIENT_DATA_FILE,
+    class_names=AAMI_EVAL_CLASSES
+):
+
+    """
+    Record id, R-peak sample and annotation symbol for
+    every beat of one split, in the same order as the
+    split's DataLoader (shuffle=False).
+    """
+
+    data_file = Path(data_file)
+
+    with np.load(data_file) as data:
+
+        missing = [
+            key
+            for key in ["records", "r_peak_samples"]
+            if key not in data.files
+        ]
+
+        if missing:
+            raise ValueError(
+                f"{data_file.name} has no {missing}. "
+                "Rebuild it with "
+                "build_inter_patient_split.py."
+            )
+
+        y = data["y"].astype(str)
+        split = data["split"].astype(str)
+
+        mask = split_mask(
+            split, y, split_name, class_names
+        )
+
+        details = {
+            "record": data["records"].astype(str)[mask],
+            "r_peak_sample": data["r_peak_samples"][mask],
+            "true_label": y[mask],
+        }
+
+        if "annotation_symbols" in data.files:
+
+            details["annotation_symbol"] = (
+                data["annotation_symbols"].astype(str)[mask]
+            )
+
+    return details

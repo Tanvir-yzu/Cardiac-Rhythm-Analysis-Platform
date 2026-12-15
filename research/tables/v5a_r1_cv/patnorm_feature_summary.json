@@ -1,0 +1,14 @@
+{
+  "window_s": 300.0,
+  "min_pairs": 3,
+  "beats": 49025,
+  "baseline_missing": 92,
+  "beats_with_full_history": 40922,
+  "feature_missing_percent": {
+    "log_pre_rr_over_baseline": 0.1999,
+    "log_post_rr_over_baseline": 0.2183,
+    "log_local_median_rr_over_baseline": 0.1877,
+    "pre_rr_ratio": 0.0286,
+    "post_rr_ratio": 0.0571
+  }
+}

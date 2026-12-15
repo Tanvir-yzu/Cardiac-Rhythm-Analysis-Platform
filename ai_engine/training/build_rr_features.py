@@ -19,9 +19,12 @@ PROCESSED_DIR = BASE_DIR / "data" / "processed"
 
 TABLE_DIR = BASE_DIR / "research" / "tables"
 
-SOURCE_NPZ = PROCESSED_DIR / "mitbih_beats.npz"
+# V5a uses the de Chazal DS1 / DS2 inter-patient split.
+# Build it first with:
+#   python ai_engine/preprocessing/build_inter_patient_split.py
+SOURCE_NPZ = PROCESSED_DIR / "mitbih_beats_ds1_ds2.npz"
 
-SOURCE_METADATA = TABLE_DIR / "mitbih_beat_metadata.csv"
+SOURCE_METADATA = TABLE_DIR / "mitbih_beat_metadata_ds1_ds2.csv"
 
 OUTPUT_NPZ = PROCESSED_DIR / "mitbih_beats_v5a.npz"
 
@@ -580,7 +583,7 @@ def save_v5a_dataset(
         )
 
     # Save a new NPZ file.
-    # Original mitbih_beats.npz remains unchanged.
+    # The source dataset remains unchanged.
 
     np.savez_compressed(
         OUTPUT_NPZ,
@@ -596,6 +599,16 @@ def save_v5a_dataset(
         rr_feature_names=np.asarray(
             FEATURE_NAMES,
             dtype="<U20"
+        ),
+
+        # Record ids and R-peak positions so that
+        # predictions can be traced back to the ECG.
+        records=metadata["record"].astype(str).to_numpy(
+            dtype="<U3"
+        ),
+
+        r_peak_samples=metadata["r_peak_sample"].to_numpy(
+            dtype=np.int64
         ),
     )
 

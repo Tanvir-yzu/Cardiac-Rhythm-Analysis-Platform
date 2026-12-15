@@ -107,11 +107,15 @@ def main():
                 )
 
     # Save updated dataset and metadata.
+    # Preserve every array in the source NPZ (records, patient_groups,
+    # sampling_rates, ...); only the split is replaced. The previous version
+    # wrote X, y and split only, which silently dropped the metadata arrays.
+    arrays = {key: data[key] for key in data.files}
+    arrays["split"] = split
+
     np.savez_compressed(
         DATA_FILE,
-        X=X,
-        y=y,
-        split=split
+        **arrays
     )
 
     metadata.to_csv(METADATA_FILE, index=False)

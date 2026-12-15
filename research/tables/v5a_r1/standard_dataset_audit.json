@@ -1,0 +1,86 @@
+{
+  "variant": "standard",
+  "records_included": 44,
+  "beats_all_classes": 100682,
+  "beats_model_classes": 100667,
+  "q_beats_excluded_from_model": 15,
+  "boundary_skipped_beats": 51,
+  "split_beats_model": {
+    "test": 49680,
+    "train": 41271,
+    "validation": 9716
+  },
+  "split_records": {
+    "train": [
+      "101",
+      "106",
+      "108",
+      "109",
+      "112",
+      "114",
+      "115",
+      "118",
+      "119",
+      "122",
+      "124",
+      "201",
+      "203",
+      "207",
+      "208",
+      "209",
+      "215",
+      "230"
+    ],
+    "validation": [
+      "116",
+      "205",
+      "220",
+      "223"
+    ],
+    "test": [
+      "100",
+      "103",
+      "105",
+      "111",
+      "113",
+      "117",
+      "121",
+      "123",
+      "200",
+      "202",
+      "210",
+      "212",
+      "213",
+      "214",
+      "219",
+      "221",
+      "222",
+      "228",
+      "231",
+      "232",
+      "233",
+      "234"
+    ]
+  },
+  "rr_missing_percent_by_feature": {
+    "log_pre_rr": 0.0248,
+    "log_post_rr": 0.0238,
+    "log_local_median_rr": 0.0189,
+    "pre_rr_ratio": 0.0248,
+    "post_rr_ratio": 0.0477
+  },
+  "leakage_checks": {
+    "paced_records_present": [],
+    "records_in_multiple_splits": [],
+    "test_equals_ds2": true,
+    "train_validation_subset_of_ds1": true,
+    "patients_in_multiple_splits": {
+      "patient_201_202": [
+        "test",
+        "train"
+      ]
+    },
+    "patient_overlap_note": "Known DS1/DS2 benchmark overlap: records 201 (train) and 202 (test) are the same subject. Use the 'clean' variant for leakage-free results.",
+    "beat_uid_unique": true
+  }
+}

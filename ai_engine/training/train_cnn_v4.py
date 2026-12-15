@@ -22,13 +22,32 @@ sys.path.insert(0, str(BASE_DIR))
 # ============================================================
 
 from ai_engine.classification.cnn import ECG1DCNN
-from ai_engine.training.dataset import create_dataloaders
+from ai_engine.training.dataset import DATA_FILES, create_dataloaders
+
+# ============================================================
+# DATA SPLIT
+# ============================================================
+
+# "ds1_ds2": de Chazal inter-patient split, classes N, S, V, F
+#            (run build_inter_patient_split.py first)
+# "legacy":  earlier patient split, classes N, S, V, F, Q
+SPLIT_NAME = "ds1_ds2"
+
+SPLIT_CLASSES = {
+    "ds1_ds2": ["N", "S", "V", "F"],
+    "legacy": ["N", "S", "V", "F", "Q"],
+}
+
+DATA_FILE = DATA_FILES[SPLIT_NAME]
+
+# Output names keep the old V4 results for comparison.
+FILE_SUFFIX = "" if SPLIT_NAME == "legacy" else f"_{SPLIT_NAME}"
 
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-CLASS_NAMES = ["N", "S", "V", "F", "Q"]
+CLASS_NAMES = SPLIT_CLASSES[SPLIT_NAME]
 NUM_CLASSES = len(CLASS_NAMES)
 
 BATCH_SIZE = 128
@@ -49,8 +68,8 @@ TABLE_DIR = BASE_DIR / "research" / "tables"
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
 TABLE_DIR.mkdir(parents=True, exist_ok=True)
 
-CHECKPOINT_PATH = MODEL_DIR / "cnn_v4_best.pth"
-HISTORY_PATH = TABLE_DIR / "cnn_v4_training_history.csv"
+CHECKPOINT_PATH = MODEL_DIR / f"cnn_v4{FILE_SUFFIX}_best.pth"
+HISTORY_PATH = TABLE_DIR / f"cnn_v4{FILE_SUFFIX}_training_history.csv"
 
 DEVICE = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
@@ -324,6 +343,8 @@ def main():
     print(f"Learning rate: {LEARNING_RATE}")
     print(f"Weight decay: {WEIGHT_DECAY}")
     print(f"Patience: {PATIENCE}")
+    print(f"Data split: {SPLIT_NAME}")
+    print(f"Classes: {', '.join(CLASS_NAMES)}")
 
     print("\nTraining strategy:")
 
@@ -343,7 +364,9 @@ def main():
     train_loader, val_loader, _, normalization = (
         create_dataloaders(
             batch_size=BATCH_SIZE,
-            num_workers=NUM_WORKERS
+            num_workers=NUM_WORKERS,
+            data_file=DATA_FILE,
+            class_names=CLASS_NAMES
         )
     )
 
@@ -499,6 +522,10 @@ def main():
                 ),
 
                 "class_names": CLASS_NAMES,
+
+                "split_name": SPLIT_NAME,
+
+                "data_file": DATA_FILE.name,
 
                 "class_counts": class_counts.tolist(),
 

@@ -1,0 +1,98 @@
+======================================================================
+COMPLETION AUDIT
+======================================================================
+Expected runs           : 50
+Complete and valid      : 50
+Invalid / missing       : 0
+Renamed incomplete dirs : 0 []
+Logged failures         : 0
+Unexpected run dirs     : 0 []
+Unique checkpoints      : 50
+Cross-run problems      : 0 []
+
+======================================================================
+POOLED OUT-OF-FOLD (DS1) - SEED VARIABILITY (mean ± SD, 5 seeds)
+======================================================================
+Baseline RR (V5a-R1)         Macro F1 0.4838 ± 0.0387 | Accuracy 0.8741 ± 0.0135
+Patient-normalised RR        Macro F1 0.4948 ± 0.0266 | Accuracy 0.8645 ± 0.0168
+
+Per-class (pooled OOF, mean ± SD over seeds):
+  Baseline RR (V5a-R1)
+    N: Se 0.886±0.015  +P 0.986±0.003  F1 0.933±0.008
+    S: Se 0.399±0.192  +P 0.208±0.083  F1 0.255±0.116
+    V: Se 0.924±0.015  +P 0.512±0.077  F1 0.657±0.064
+    F: Se 0.138±0.171  +P 0.069±0.098  F1 0.091±0.125
+  Patient-normalised RR
+    N: Se 0.875±0.018  +P 0.985±0.002  F1 0.927±0.011
+    S: Se 0.496±0.114  +P 0.319±0.114  F1 0.384±0.113
+    V: Se 0.909±0.024  +P 0.506±0.064  F1 0.649±0.058
+    F: Se 0.065±0.073  +P 0.013±0.008  F1 0.020±0.013
+
+Paired per-seed deltas (patnorm - baseline):
+ seed  macro_f1_baseline  macro_f1_patnorm  delta_macro_f1  delta_accuracy  delta_S_se  delta_S_ppv
+    0             0.5485            0.4869         -0.0617         -0.0219      0.0699       0.0760
+    1             0.4459            0.4615          0.0156         -0.0165      0.3051       0.1024
+    2             0.4705            0.4897          0.0192         -0.0267     -0.0257       0.0267
+    3             0.4707            0.5346          0.0639          0.0140      0.0551       0.3221
+    4             0.4835            0.5015          0.0180          0.0029      0.0809       0.0263
+
+Paired patient-level bootstrap:
+{
+  "resamples": 2000,
+  "rng_seed": 20261204,
+  "unit": "patient",
+  "n_patients": 21,
+  "observed_mean_delta_macro_f1": 0.010992981402662949,
+  "seed_sd_of_delta": 0.04531907534804146,
+  "bootstrap_delta_ci95": [
+    -0.01943011683528832,
+    0.04060253800116061
+  ],
+  "bootstrap_delta_median": 0.011256213976534684,
+  "bootstrap_proportion_delta_gt_0": 0.787,
+  "baseline_macro_f1_ci95": [
+    0.3824200579501677,
+    0.5943979677205361
+  ],
+  "patnorm_macro_f1_ci95": [
+    0.38809255829174466,
+    0.606629387736889
+  ],
+  "replicates_without_any_F_beats": 0,
+  "replicates_without_patient_208": 722,
+  "decision_rule": {
+    "a_mean_delta_gt_0": true,
+    "b_ci_lower_gt_0": false,
+    "verdict": "no evidence of improvement on DS1 (pre-registered rule not satisfied)"
+  }
+}
+
+Overfitting (Macro F1, mean ± SD over 25 runs per arm):
+ fit_mean  fit_std  inner_validation_mean  inner_validation_std  held_out_mean  held_out_std  gap_fit_minus_heldout_mean  gap_fit_minus_heldout_std  gap_inner_minus_heldout_mean  gap_inner_minus_heldout_std  best_epoch_mean  best_epoch_std  epochs_run_mean  epochs_run_std
+   0.9402   0.0491                 0.6026                0.1460         0.5138        0.1510                      0.4265                     0.1581                        0.0888                       0.2028             11.4          7.2111             26.4          7.2111
+   0.9362   0.0617                 0.5988                0.1486         0.5224        0.1531                      0.4138                     0.1685                        0.0764                       0.2117              9.4          6.1981             24.4          6.1981
+
+Held-out Macro F1 by fold (mean over seeds):
+     arm  fold  macro_f1_mean  macro_f1_std  F_f1_mean  S_se_mean
+baseline     0         0.6743        0.0840     0.1515     0.5859
+baseline     1         0.6068        0.0923     0.0170     0.5484
+baseline     2         0.4746        0.0385     0.0787     0.3045
+baseline     3         0.2782        0.0189     0.0000     0.0727
+baseline     4         0.5350        0.0671     0.0000     0.1446
+ patnorm     0         0.6495        0.0629     0.0903     0.5495
+ patnorm     1         0.6330        0.0891     0.0364     0.6885
+ patnorm     2         0.4942        0.0434     0.0583     0.4486
+ patnorm     3         0.2668        0.0248     0.0016     0.0992
+ patnorm     4         0.5687        0.0743     0.0000     0.2416
+
+Exploratory leave-one-patient-out influence on Δ (top/bottom 3):
+patient_removed  mean_delta_macro_f1_without_patient  change_vs_all_patients
+    patient_209                              -0.0040                 -0.0149
+    patient_223                               0.0069                 -0.0041
+    patient_118                               0.0079                 -0.0031
+    patient_203                               0.0148                  0.0038
+    patient_114                               0.0178                  0.0068
+    patient_208                               0.0261                  0.0151
+
+Tables : D:\ECG_Thesis\research\tables\v5a_r1_cv
+Figures: D:\ECG_Thesis\research\figures\v5a_r1_cv

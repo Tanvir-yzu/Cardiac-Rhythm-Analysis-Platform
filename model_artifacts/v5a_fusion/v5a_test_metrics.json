@@ -1,0 +1,33 @@
+{
+    "experiment": "V5a CNN + RR Fusion",
+    "best_epoch": 4,
+    "best_validation_macro_f1": 0.6920544351947394,
+    "full_test": {
+        "accuracy": 0.8051778729744832,
+        "macro_f1": 0.5245358246539833,
+        "weighted_f1": 0.8597948161685331,
+        "samples": 16107
+    },
+    "quality_controlled_test": {
+        "accuracy": 0.8051552795031056,
+        "macro_f1": 0.5245796866381822,
+        "weighted_f1": 0.859786164355645,
+        "samples": 16100,
+        "excluded_samples": 7
+    },
+    "configuration": {
+        "experiment": "V5a CNN + RR Fusion",
+        "seed": 42,
+        "batch_size": 128,
+        "epochs": 80,
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0005,
+        "patience": 15,
+        "min_delta": 0.0001,
+        "class_weighting": "sqrt_inverse_frequency",
+        "loss": "weighted_cross_entropy",
+        "selection_metric": "validation_macro_f1",
+        "rr_features": 5,
+        "test_used_for_selection": false
+    }
+}
