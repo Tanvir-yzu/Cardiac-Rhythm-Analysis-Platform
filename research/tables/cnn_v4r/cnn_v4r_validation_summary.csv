@@ -1,0 +1,5 @@
+variant,seed,best_epoch,val_macro_f1,checkpoint
+center_aug_mild_weights,42,5,0.6395934940591493,cnn_v4r_center_aug_mild_weights_seed42.pth
+center_aug_mild_weights,7,3,0.6192382810568708,cnn_v4r_center_aug_mild_weights_seed7.pth
+center_aug_mild_weights,2026,27,0.605491701039639,cnn_v4r_center_aug_mild_weights_seed2026.pth
+center_aug_mild_weights,ensemble,,0.6293363491783415,

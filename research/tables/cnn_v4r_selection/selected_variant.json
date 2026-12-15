@@ -1,0 +1,13 @@
+{
+  "selected_variant": "center_aug_mild_weights",
+  "settings": {
+    "beat_norm": "center",
+    "augment": true,
+    "weight_power": 0.25
+  },
+  "rule": "highest mean pooled out-of-fold Macro F1 on DS1; variants within 0.01 of the best are equal, then lowest worst-patient normal false alarm rate, then the simpler variant",
+  "seeds": [
+    0
+  ],
+  "uses_test_data": false
+}
