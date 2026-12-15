@@ -39,17 +39,20 @@ PACED_RECORDS = ["102", "104", "107", "217"]
 
 # Validation records are taken from DS1 (patient held out).
 #
-# Why these four:
-# - 109, 124, 201 and 205 together hold S, V and F beats
-#   (about 89 S, 317 V and 19 F), so validation Macro F1
-#   is not blind to any class.
-# - Training keeps about 90% of the DS1 S, V and F beats.
-#   Records 208 (90% of DS1 F beats) and 209 (44% of DS1
-#   S beats) stay in training.
-# - 201 and 202 are the same subject, and 202 is in DS2.
-#   Keeping 201 out of training means the model never
-#   trains on a test subject.
-VALIDATION_RECORDS = ["109", "124", "201", "205"]
+# These are the same four records that V5a-R1 uses
+# (chosen in build_v5a_r1_dataset.py from DS1 labels only),
+# so CNN V4 and V5a-R1 select their best epoch on the same
+# patients and can be compared fairly.
+# Together they hold S, V and F beats.
+VALIDATION_RECORDS = ["116", "205", "220", "223"]
+
+# Records 201 (DS1) and 202 (DS2) are the same subject.
+# False = "standard" DS1 / DS2 split (201 used for training),
+#         like V5a-R1 "standard".
+# True  = "clean" split (201 excluded), like V5a-R1 "clean".
+EXCLUDE_SHARED_SUBJECT = False
+
+SHARED_SUBJECT_RECORD = "201"
 
 TRAIN_RECORDS = [
     record
@@ -73,7 +76,11 @@ EXCLUDED = "excluded"
 # 2. ASSIGN SPLIT
 # ============================================================
 
-def assign_inter_patient_split(records, labels):
+def assign_inter_patient_split(
+    records,
+    labels,
+    exclude_shared_subject=EXCLUDE_SHARED_SUBJECT
+):
 
     """
     Return split names and exclusion reasons for every beat.
@@ -113,6 +120,13 @@ def assign_inter_patient_split(records, labels):
 
     reason[paced] = "paced_record"
 
+    if exclude_shared_subject:
+
+        shared = records == SHARED_SUBJECT_RECORD
+
+        split[shared] = EXCLUDED
+        reason[shared] = "shared_subject"
+
     q_beats = (labels == "Q") & ~paced
 
     split[q_beats] = EXCLUDED
@@ -139,9 +153,9 @@ def assign_inter_patient_split(records, labels):
 def verify_inter_patient_split(split, patient_groups):
 
     """
-    Check that no patient is in both train and validation or
-    train and test. Validation and test may share only the
-    known 201 / 202 subject.
+    Check that no patient is in two splits. The only allowed
+    overlap is the known 201 / 202 subject, which is part of
+    the standard DS1 / DS2 split. Returns the shared groups.
     """
 
     split = np.asarray(split).astype(str)
@@ -166,18 +180,15 @@ def verify_inter_patient_split(split, patient_groups):
             f"{sorted(groups['train'] & groups['validation'])}"
         )
 
-    if groups["train"] & groups["test"]:
-        raise RuntimeError(
-            "Patient leakage between train and test: "
-            f"{sorted(groups['train'] & groups['test'])}"
-        )
-
-    shared = groups["validation"] & groups["test"]
+    shared = (
+        (groups["train"] | groups["validation"])
+        & groups["test"]
+    )
 
     if shared - {SHARED_SUBJECT_GROUP}:
         raise RuntimeError(
-            "Patient leakage between validation and test: "
-            f"{sorted(shared)}"
+            "Patient leakage between DS1 and test: "
+            f"{sorted(shared - {SHARED_SUBJECT_GROUP})}"
         )
 
     return shared

@@ -38,6 +38,8 @@ sys.path.insert(0, str(BASE_DIR))
 
 from ai_engine.preprocessing.splits import (
     AAMI_EVAL_CLASSES,
+    EXCLUDE_SHARED_SUBJECT,
+    SHARED_SUBJECT_RECORD,
     PACED_RECORDS,
     SPLIT_NAME,
     TEST_RECORDS,
@@ -204,6 +206,12 @@ def record_table(split_metadata):
         if record in PACED_RECORDS:
             return "excluded (paced)"
 
+        if (
+            EXCLUDE_SHARED_SUBJECT
+            and record == SHARED_SUBJECT_RECORD
+        ):
+            return "excluded (same subject as 202)"
+
         if record in VALIDATION_RECORDS:
             return "validation"
 
@@ -228,7 +236,8 @@ def record_table(split_metadata):
         "validation": 1,
         "test": 2,
         "excluded (paced)": 3,
-        "unknown": 4,
+        "excluded (same subject as 202)": 4,
+        "unknown": 5,
     }
 
     table = table.sort_values(
@@ -266,11 +275,13 @@ def main():
 
     if shared:
         print(
-            "Note: records 201 (validation) and 202 (test) "
-            "are the same subject. This is part of the "
-            "standard DS1 / DS2 split; 201 is not used "
-            "for training."
+            "Note: records 201 (train) and 202 (test) are "
+            "the same subject. This is part of the standard "
+            "DS1 / DS2 split. Set EXCLUDE_SHARED_SUBJECT = True "
+            "in splits.py for the 'clean' split without 201."
         )
+    elif EXCLUDE_SHARED_SUBJECT:
+        print("Record 201 excluded (same subject as 202).")
 
     split = split_metadata["split"].to_numpy(dtype="<U10")
 
@@ -336,7 +347,16 @@ def main():
     # REPORT
     # ========================================================
 
-    print("\nTrain records:", ", ".join(TRAIN_RECORDS))
+    train_records = [
+        record
+        for record in TRAIN_RECORDS
+        if not (
+            EXCLUDE_SHARED_SUBJECT
+            and record == SHARED_SUBJECT_RECORD
+        )
+    ]
+
+    print("\nTrain records:", ", ".join(train_records))
     print("Validation records:", ", ".join(VALIDATION_RECORDS))
     print("Test records:", ", ".join(TEST_RECORDS))
     print("Excluded (paced):", ", ".join(PACED_RECORDS))

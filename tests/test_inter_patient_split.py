@@ -58,17 +58,39 @@ class RecordListTests(unittest.TestCase):
         )
         self.assertEqual(TEST_RECORDS, DS2_RECORDS)
 
-    def test_shared_subject_not_in_training(self):
+    def test_validation_matches_v5a_r1(self):
 
-        # 201 and 202 are the same person; 202 is in DS2.
-        self.assertNotIn("201", TRAIN_RECORDS)
+        self.assertEqual(
+            sorted(VALIDATION_RECORDS),
+            ["116", "205", "220", "223"]
+        )
+
+    def test_clean_split_drops_201(self):
+
+        split, reason = assign_inter_patient_split(
+            ["201", "202"], ["N", "N"],
+            exclude_shared_subject=True
+        )
+
+        self.assertEqual(split.tolist(), ["excluded", "test"])
+        self.assertEqual(reason[0], "shared_subject")
+
+    def test_shared_subject_allowed_only_for_201_202(self):
+
+        split = np.array(["train", "validation", "test"])
+
+        shared = verify_inter_patient_split(
+            split,
+            np.array(["patient_201_202", "patient_116", "patient_201_202"])
+        )
+        self.assertEqual(shared, {"patient_201_202"})
 
 
 class AssignSplitTests(unittest.TestCase):
 
     def test_assignment(self):
 
-        records = ["101", "109", "100", "102", "101"]
+        records = ["101", "116", "100", "102", "101"]
         labels = ["N", "S", "V", "N", "Q"]
 
         split, reason = assign_inter_patient_split(records, labels)
