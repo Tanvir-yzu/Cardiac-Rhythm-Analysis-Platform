@@ -5,7 +5,7 @@ description: Implement, debug, audit, and verify Tanvir's Cardiac Rhythm Analysi
 
 # ECG Thesis Engineering and Quality Assurance
 
-**Consolidated release: 2.0** — engineering, research integrity, browser QA and persistent project memory.
+**Consolidated release: 2.1** — engineering, research integrity, browser QA, persistent project memory and practical usage examples.
 
 ## Objective and project context
 
@@ -154,3 +154,89 @@ When the user requests the next project milestone and hasn't specified a differe
 5. End-to-end tests, reproducibility, evidence-based thesis documentation.
 
 Keep optional features behind completion of the minimum thesis requirements.
+
+
+## Usage examples — copy these prompts into Codex
+
+Examples below illustrate how to apply the skill; they do not establish that a feature or bug exists or that a test has passed. Adapt them to the user's current request and the actual workspace. Invoke the skill from the ECG project's root.
+
+### Example 1 — Start a new project session
+
+```text
+$ecg-thesis-quality
+Read my current ECG project and roadmap. Create or update PROJECT_MEMORY.md with verified progress, requirements, open issues and the next milestone. Do not change implementation yet.
+```
+
+Expected approach: Inspect current Git state, Django URL routes, existing models, tests, dataset/weight availability and the research documentation. Compare implemented features with the thesis requirements. Save only the requested handoff and list actual checks and unverified features. Do not make code fixes in this review-only task.
+
+### Example 2 — Implement the first working waveform
+
+```text
+$ecg-thesis-quality
+Implement MIT-BIH ECG import and an interactive recording detail page. Support a real recording, correct lead and time axes, zoom/pan, and reference beat markers. Use existing models. Test the complete workflow and update project memory.
+```
+
+Expected approach: Confirm real ECG files are available, use the actual sampling rate and lead order, implement bounded signal loading and integrate Django routes/templates. Check a real waveform in the browser, zoom and change windows, reject invalid requests, and compare displayed coordinates with source samples. Run targeted regression checks and a fresh end-to-end review. If the data is missing, report that blocker rather than presenting generated waveforms as MIT-BIH data.
+
+### Example 3 — Diagnose and fix an annotation bug
+
+```text
+$ecg-thesis-quality
+When I zoom the ECG waveform, an annotation appears at the wrong time after I save and reload it. Reproduce the problem, find the root cause, fix it, add a regression test, and cross-check the saved output in the browser and database.
+```
+
+Expected approach: Trace the displayed selection, submitted coordinates, and stored sample indices. For example, at 360 samples/second, an interval from 2 s to 3 s corresponds to samples 720 to 1080; verify the actual recording rate and boundary convention instead of hard-coding 360. Include a zoomed-window case that proves the correct absolute offset is preserved. Rerun the test and verify persistence after reload. This is an illustrative bug scenario, not a finding about the current repository.
+
+### Example 4 — Integrate and verify existing CNN
+
+```text
+$ecg-thesis-quality
+Connect my approved trained CNN to the Django abnormal identification workflow. Save each prediction with record/segment, class, confidence and model version. Verify one real authorized recording from import to result. Do not train a new model or tune against DS2.
+```
+
+Expected approach: Locate the intended trusted weights, inspect preprocessing and label mapping, implement inference and persistence, then compare the stored result and UI. Test missing checkpoint, shape mismatch and invalid signal handling. If the checkpoint is unavailable, do not fake the prediction; report actual integration coverage and the exact artifact needed.
+
+### Example 5 — Audit the project before thesis submission
+
+```text
+$ecg-thesis-quality
+Perform a full thesis readiness review. Find reproducible bugs in scope, fix confirmed issues, run relevant regression and browser tests, and verify the final annotated sample and detection report. Keep existing research results intact and update PROJECT_MEMORY.md.
+```
+
+Expected approach: Build a requirements-to-evidence matrix, prioritize defects affecting correctness, data integrity, security and user flow. Apply the three distinct verification passes, revisit issues found, and report the actual final results. State missing data/models or checks that could not run. Keep model-evaluation limitations visible; do not report a prototype as clinically validated.
+
+### Example 6 — Resume after restarting Codex
+
+```text
+$ecg-thesis-quality
+Read PROJECT_MEMORY.md and inspect the current repository state. Continue the next unfinished roadmap milestone. Fix confirmed bugs in scope, verify the result using all applicable quality gates, then update the memory file.
+```
+
+Expected approach: Reconcile the last handoff with current files and Git status, do not repeat verified completed work, and proceed with the highest-priority unblocked milestone. Preserve user changes and decisions. Save the current results, blockers and precise next task for the next session.
+
+### Example 7 — Check research results without modifying them
+
+```text
+$ecg-thesis-quality
+Review my existing CNN experiment results and thesis claims. Verify dataset splits, reported metrics, confusion matrices and reproducibility. Explain any limitations or inconsistencies. Read-only review; do not change experiment files or run DS2 model selection.
+```
+
+Expected approach: Trace each number to its recorded artifact; distinguish R-peak detection, beat classification and rhythm-rule metrics. Check class support, patient separation, aggregation and provenance. Report uncertainty, minority-class weaknesses and unreproduced results honestly; do not invent values.
+
+### Example final report format (fill with actual evidence only)
+
+```text
+Task / milestone:
+Implementation status: verified / partial / blocked
+Confirmed problems and root causes:
+Files changed:
+Pass A — targeted code/schema/tests:
+Pass B — real functional verification:
+Pass C — broad regression and fresh review:
+Research/data checks (if applicable):
+Remaining limitations / blockers:
+Project memory saved: yes / no (reason)
+Next milestone:
+```
+
+Replace every field with results from the current task. Do not reuse old passing-test counts or sample metrics as if they came from the latest run.
